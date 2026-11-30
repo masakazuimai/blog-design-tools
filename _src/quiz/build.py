@@ -43,6 +43,7 @@ GENRES = {
         "howto_source": "出典の条文",
         "about_html": f'問題と解説は、消防法、危険物の規制に関する政令・規則（{EGOV}）と公的機関の資料をもとに作り、解説ごとに出典を書いています。本番の試験問題そのものではありません。試験の科目と問題数は<a href="https://www.shoubo-shiken.or.jp/kikenbutsu/annai/subject.html" target="_blank" rel="noopener">消防試験研究センター</a>の案内に合わせています。',
         "plate": "火気厳禁",
+        "noindex": True,
         "pass_ratio": 0.6,
         "pass_label": "本番の合格ライン（各科目60%）",
         "faq": [
@@ -96,6 +97,7 @@ GENRES = {
         "howto_source": "出典の条文や資料",
         "about_html": f'問題と解説は、労働安全衛生法、労働安全衛生規則、事務所衛生基準規則、労働基準法などの条文（{EGOV}）と、厚生労働省のガイドラインや指針などの公的機関の資料をもとに作り、解説ごとに出典を書いています。本番の試験問題そのものではありません。試験の科目と問題数は<a href="{EXAM_OR_JP[1]}" target="_blank" rel="noopener">安全衛生技術試験協会</a>の案内に合わせています。',
         "plate": "衛生管理者",
+        "noindex": True,
         "pass_ratio": 0.6,
         "pass_label": "合格の目安（3科目の合計で60%・各科目40%以上）",
         "faq": [
@@ -145,9 +147,8 @@ GENRES = {
 }
 
 
+# 乙4・第二種衛生管理者は 2026-11-30 CEO「サイト内容と関係ないので非表示に」で棚から外した（ページは残し noindex）
 SHELF = [
-    {"genre": "otsu4", "name": "危険物乙4", "note": "危険物取扱者 乙種第4類。法令・物理化学・性質消火の3科目を4択で。"},
-    {"genre": "eisei2", "name": "第二種衛生管理者", "note": "第二種衛生管理者免許試験。関係法令・労働衛生・労働生理の3科目を4択で。"},
     {"genre": "nanikiru", "name": "何切るの受け入れ当て", "note": "麻雀の牌効率。13枚の手牌から、引くと前に進む牌をすべて選ぶ。", "count": 10},
 ]
 
@@ -220,6 +221,10 @@ def app_cta(gid, genre, deck_id, placement):
         "app_scheme": html.escape(app["scheme"]),
         "ver": ASSET_VER,
     })
+
+
+def robots(genre):
+    return "noindex, follow" if genre.get("noindex") else "index, follow"
 
 
 def ld(obj):
@@ -307,6 +312,7 @@ def build_genre(gid, genre, src_dir):
             "title": html.escape(title),
             "desc": html.escape(desc),
             "url": d["url"],
+            "robots": robots(genre),
             "og_image": f"{top_url}og.png?v={ASSET_VER}",
             "jsonld": ld(schema),
             "genre_title": html.escape(genre["title"]),
@@ -393,6 +399,7 @@ def build_genre(gid, genre, src_dir):
         "title": html.escape(f"{genre['h1']}｜{genre['top_title_tail']} 全{total}問 | CodeQuest.work"),
         "desc": html.escape(top_desc),
         "url": top_url,
+        "robots": robots(genre),
         "og_image": f"{top_url}og.png?v={ASSET_VER}",
         "jsonld": ld(schema),
         "h1": html.escape(genre["h1"]),
@@ -434,12 +441,14 @@ def build_shelf(totals):
             {"@type": "ListItem", "position": 2, "name": SHELF_NAME, "item": url},
         ],
     }
-    desc = "資格試験の一問一答や麻雀の何切るを、ブラウザでそのまま解ける無料の問題集です。4択で答えるとすぐに正誤と出典つきの解説が出て、間違えた問題だけを解き直せます。登録不要。"
+    desc = "麻雀の何切る（受け入れ当て）を、ブラウザでそのまま解ける無料の問題集です。答えるとすぐに受け入れの種類と残り枚数が出ます。登録不要。"
+    lead = "麻雀の何切る（受け入れ当て）を、ブラウザでそのまま解けます。答えるとすぐに受け入れの種類と残り枚数、選び漏れと選びすぎが出ます。登録はいりません。"
     page = render("shelf.html", {
-        "title": "無料の問題集｜資格試験の一問一答を4択で | CodeQuest.work",
+        "title": "無料の問題集｜麻雀の何切るをブラウザで解く | CodeQuest.work",
         "desc": html.escape(desc),
+        "lead": html.escape(lead),
         "url": url,
-        "og_image": f"{SITE}/quiz/otsu4/og.png?v={ASSET_VER}",
+        "og_image": f"{SITE}/quiz/nanikiru/og.png?v=20261125a",
         "jsonld": ld(schema),
         "items": items,
         "ver": ASSET_VER,
