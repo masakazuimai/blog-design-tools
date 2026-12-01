@@ -239,7 +239,7 @@ function panelViewport(effect) {
     '<div class="viewport">' +
     '<div class="vp-bar"><span class="vp-logo">LOGO</span></div>' +
     '<div class="vp-body"><i></i><i></i><i></i></div>' +
-    (effect.lockScroll ? localize(effect.html) : effect.html) +
+    localize(effect.html) +
     "</div>"
   );
 }
