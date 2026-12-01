@@ -1,6 +1,7 @@
 
 const dict = {
   ja: {
+    svgSizeWarning: '写真や細かい絵は SVG に向きません。',
     runButton: '変換・圧縮を実行',
     processing: '処理中…',
     addImage: '画像を追加',
@@ -36,6 +37,7 @@ const dict = {
     tplSkyscraper: 'スカイスクレイパー（160×600）',
   },
   en: {
+    svgSizeWarning: 'SVG is poorly suited to photos and detailed illustrations.',
     runButton: 'Convert & compress',
     processing: 'Processing…',
     addImage: 'Add image',

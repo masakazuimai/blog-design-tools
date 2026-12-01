@@ -1,5 +1,5 @@
 
-import { t } from './i18n.js?v=20260614'
+import { t } from './i18n.js?v=20261202a'
 
 export function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`
@@ -41,6 +41,13 @@ function buildResultItem(result, onDownload) {
       `<span class="${cls}">${sign}</span>` +
       t.dims(result.outW, result.outH)
     info.appendChild(meta)
+
+    if (result.blob.type === 'image/svg+xml' && result.newSize > result.origSize) {
+      const warning = document.createElement('p')
+      warning.className = 'hint'
+      warning.textContent = t.svgSizeWarning
+      info.appendChild(warning)
+    }
   } else {
     const status = document.createElement('div')
     status.className = `result-status${result.status === 'error' ? ' error' : ''}`

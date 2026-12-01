@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css?v=20260724a" />
+    <link rel="stylesheet" href="css/style.css?v=20261202a" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -186,6 +186,11 @@
               <label class="radio-item"><input type="radio" name="format" value="svg" /><span>SVG に変換</span></label>
             </div>
             <p class="hint" id="svg-hint" hidden>SVG出力はロゴ・イラスト向きです。写真は切り絵風の仕上がりになり、ファイルサイズが大きくなることがあります。</p>
+            <div class="radio-group" id="svg-mode-group" role="radiogroup" aria-label="SVG 変換モード" hidden>
+              <label class="radio-item"><input type="radio" name="svg-mode" value="auto" checked /><span>自動（おすすめ）</span></label>
+              <label class="radio-item"><input type="radio" name="svg-mode" value="line" /><span>線画・ロゴ向け</span></label>
+              <label class="radio-item"><input type="radio" name="svg-mode" value="photo" /><span>写真・イラスト向け</span></label>
+            </div>
             <p class="hint" id="avif-hint" hidden>AVIFはWebPよりさらに小さくできる新しい形式で、主要ブラウザはすべて表示に対応しています。変換には1枚あたり数秒かかることがあります。</p>
           </div>
 
@@ -239,6 +244,6 @@
     <script src="https://cdn.jsdelivr.net/npm/upng-js@2.1.0/UPNG.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.min.js"></script>
-    <script type="module" src="js/main.js?v=20260629"></script>
+    <script type="module" src="js/main.js?v=20261202a"></script>
   </body>
 </html>

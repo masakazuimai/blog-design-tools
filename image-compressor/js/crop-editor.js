@@ -1,5 +1,5 @@
 
-import { t } from './i18n.js?v=20260614'
+import { t } from './i18n.js?v=20261202a'
 
 const dom = {
   modal: document.getElementById('crop-modal'),

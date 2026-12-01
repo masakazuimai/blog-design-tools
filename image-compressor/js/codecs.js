@@ -1,5 +1,6 @@
 
-import { t } from './i18n.js?v=20260614'
+import { isLineArt, traceLineArt } from './svg-trace.js?v=20261202a'
+import { t } from './i18n.js?v=20261202a'
 
 const CDN_MODULES = {
   jpeg: 'https://esm.sh/@jsquash/jpeg@1',
@@ -120,17 +121,24 @@ export function renderImageData(bitmap, plan, format) {
   return ctx.getImageData(0, 0, plan.outW, plan.outH)
 }
 
-export async function encodeImage(format, imageData, quality) {
+export async function encodeImage(format, imageData, quality, svgMode = 'photo') {
   if (format === 'jpeg') return encodeWithWasm('jpeg', 'image/jpeg', imageData, quality)
   if (format === 'webp') return encodeWithWasm('webp', 'image/webp', imageData, quality)
   if (format === 'avif') return encodeWithWasm('avif', 'image/avif', imageData, quality, { speed: 7 })
   if (format === 'png') return encodePng(imageData, quality)
-  if (format === 'svg') return encodeSvg(imageData, quality)
+  if (format === 'svg') return encodeSvg(imageData, quality, svgMode)
   throw new Error(t.unsupportedFormat(format))
 }
 
-function encodeSvg(imageData, quality) {
+function encodeSvg(imageData, quality, svgMode = 'photo') {
   try {
+    if (svgMode === 'line' || (svgMode === 'auto' && isLineArt(imageData))) {
+      const { width, height } = imageData
+      const { path, fill } = traceLineArt(imageData)
+      const shape = path ? `<path fill="${fill}" fill-rule="evenodd" d="${path}"/>` : ''
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${shape}</svg>`
+      return Promise.resolve(new Blob([svg], { type: 'image/svg+xml' }))
+    }
     const numberofcolors = quality >= 80 ? 16 : quality >= 60 ? 8 : quality >= 40 ? 6 : 4
     const svg = window.ImageTracer.imagedataToSVG(imageData, {
       numberofcolors,

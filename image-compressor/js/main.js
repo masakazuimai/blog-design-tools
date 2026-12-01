@@ -1,11 +1,11 @@
 
-import { TEMPLATES, findTemplate, computeRenderPlan } from './resize.js?v=20260614'
-import { detectFormat, decodeToBitmap, renderImageData, encodeImage, EXT_MAP } from './codecs.js?v=20260614'
-import { renderResults, renderSummary } from './ui.js?v=20260614'
-import { downloadBlob, downloadZip } from './download.js?v=20260629'
-import { openCropEditor, openRegionEditor } from './crop-editor.js?v=20260614'
-import { removeBackground } from './bg-remove.js?v=20260614'
-import { t } from './i18n.js?v=20260614'
+import { TEMPLATES, findTemplate, computeRenderPlan } from './resize.js?v=20261202a'
+import { detectFormat, decodeToBitmap, renderImageData, encodeImage, EXT_MAP } from './codecs.js?v=20261202a'
+import { renderResults, renderSummary } from './ui.js?v=20261202a'
+import { downloadBlob, downloadZip } from './download.js?v=20261202a'
+import { openCropEditor, openRegionEditor } from './crop-editor.js?v=20261202a'
+import { removeBackground } from './bg-remove.js?v=20261202a'
+import { t } from './i18n.js?v=20261202a'
 
 const dom = {
   dropZone: document.getElementById('drop-zone'),
@@ -33,6 +33,7 @@ const dom = {
   freeCropHint: document.getElementById('free-crop-hint'),
   keepRatio: document.getElementById('keep-ratio'),
   noUpscale: document.getElementById('no-upscale'),
+  svgModeGroup: document.getElementById('svg-mode-group'),
   svgHint: document.getElementById('svg-hint'),
   avifHint: document.getElementById('avif-hint'),
   runButton: document.getElementById('run-button'),
@@ -95,12 +96,16 @@ function bindSettings() {
   dom.quality.addEventListener('input', () => {
     dom.qualityValue.textContent = dom.quality.value
   })
+  const updateFormatSettings = () => {
+    const format = document.querySelector('input[name="format"]:checked').value
+    dom.svgHint.hidden = format !== 'svg'
+    dom.svgModeGroup.hidden = format !== 'svg'
+    dom.avifHint.hidden = format !== 'avif'
+  }
   document.querySelectorAll('input[name="format"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      dom.svgHint.hidden = radio.value !== 'svg'
-      dom.avifHint.hidden = radio.value !== 'avif'
-    })
+    radio.addEventListener('change', updateFormatSettings)
   })
+  updateFormatSettings()
   document.querySelectorAll('input[name="resize-mode"]').forEach((radio) => {
     radio.addEventListener('change', updateResizePanels)
   })
@@ -332,6 +337,7 @@ function renderDropPreviews() {
 
 function readSettings() {
   const format = document.querySelector('input[name="format"]:checked').value
+  const svgMode = document.querySelector('input[name="svg-mode"]:checked').value
   const quality = Number(dom.quality.value)
   const mode = document.querySelector('input[name="resize-mode"]:checked').value
   const freeMode = document.querySelector('input[name="free-mode"]:checked').value
@@ -344,6 +350,7 @@ function readSettings() {
   if (mode === 'free') {
     return {
       format,
+      svgMode,
       quality,
       bgRemove,
       resize: {
@@ -360,6 +367,7 @@ function readSettings() {
   if (mode === 'template') {
     return {
       format,
+      svgMode,
       quality,
       bgRemove,
       resize: {
@@ -370,7 +378,7 @@ function readSettings() {
       },
     }
   }
-  return { format, quality, bgRemove, resize: { mode } }
+  return { format, svgMode, quality, bgRemove, resize: { mode } }
 }
 
 async function runPipeline() {
@@ -407,7 +415,7 @@ async function processFile(entry, settings) {
       imageData = removeBackground(imageData, settings.bgRemove.tolerance)
     }
 
-    const blob = await encodeImage(format, imageData, settings.quality)
+    const blob = await encodeImage(format, imageData, settings.quality, settings.svgMode)
     return {
       file,
       status: 'done',
