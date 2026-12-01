@@ -51,3 +51,35 @@ export function linkCss(ns, color) {
     "." + ns + "__nav a:hover { opacity: 1; }",
   ];
 }
+
+export function layoutPanel(key, cat, ja, en, content, styles, { motion = "none", frame = "", button = "", after = "" } = {}) {
+  const nav = "." + key + "__nav";
+  return {
+    key,
+    mode: "panel",
+    cat,
+    label: { ja, en },
+    lockScroll: true,
+    html: `<div class="${key}"><button type="button" class="${key}__btn" aria-label="${button || "メニュー"}" aria-expanded="false">${button || "<span></span><span></span><span></span>"}</button><nav class="${key}__nav">${content}</nav>${after}</div>`,
+    css: [
+      ...btnCss(key, "#1e293b"),
+      `${nav} {`,
+      "  position: fixed; inset: 0; z-index: 29; box-sizing: border-box;",
+      "  padding: 58px clamp(14px, 5%, 28px) 18px; overflow-y: auto; overscroll-behavior: contain;",
+      "  background: #fff; color: #1e293b; font: 16px/1.4 system-ui, sans-serif;",
+      "  opacity: 0; visibility: hidden; transition: opacity .24s, transform .24s;",
+      `  transform: ${motion}; ${frame}`,
+      "}",
+      `.${key}__btn[aria-expanded="true"] ~ ${nav} { opacity: 1; visibility: visible; transform: none; }`,
+      `${nav} a { color: inherit; text-decoration: none; }`,
+      `${nav} a:hover { text-decoration: underline; }`,
+      `${nav} :is(button, input, small) { font-size: 16px; }`,
+      `@media (prefers-reduced-motion: reduce) { ${nav} { transition: none; } }`,
+      ...styles.map((style) => style.replaceAll("&nav", nav).replaceAll("&btn", "." + key + "__btn")),
+    ],
+  };
+}
+
+export function menuLink(text, href = "#") {
+  return `<a href="${href}">${text}</a>`;
+}

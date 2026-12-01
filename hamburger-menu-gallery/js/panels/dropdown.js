@@ -1,5 +1,5 @@
 
-import { panelHtml, btnCss } from "./shared.js?v=20260725b";
+import { panelHtml, btnCss } from "./shared.js?v=20261201a";
 
 function cardCss(ns) {
   return [

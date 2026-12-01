@@ -1,8 +1,8 @@
 "use strict";
 
-import { t, lang, TEXT_EN } from "./i18n.js?v=20260725b";
-import { ICON_EFFECTS, ICON_CATEGORIES } from "./icons/index.js?v=20260725b";
-import { PANEL_EFFECTS, PANEL_CATEGORIES } from "./panels/index.js?v=20260725b";
+import { t, lang, TEXT_EN } from "./i18n.js?v=20261201a";
+import { ICON_EFFECTS, ICON_CATEGORIES } from "./icons/index.js?v=20261201a";
+import { PANEL_EFFECTS, PANEL_CATEGORIES } from "./panels/index.js?v=20261201a";
 
 const DEFAULT_ACCENT = "#6366f1";
 const DEFAULT_SUB = "#ec4899";
@@ -134,7 +134,13 @@ function buildCode(effect) {
     '  document.querySelectorAll("' +
     selector +
     '").forEach((btn) => {\n' +
-    '    btn.addEventListener("click", () => btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") !== "true"));\n' +
+    (effect.lockScroll
+      ? '    btn.addEventListener("click", () => {\n' +
+        '      btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") !== "true");\n' +
+        "      " + localize("// メニューを開いている間は背景のスクロールを止める") + "\n" +
+        '      document.body.style.overflow = btn.getAttribute("aria-expanded") === "true" ? "hidden" : "";\n' +
+        "    });\n"
+      : '    btn.addEventListener("click", () => btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") !== "true"));\n') +
     "  });\n" +
     "<\/script>";
   return style + "\n\n" + localize(formatHtml(effect.html)) + "\n\n" + script;
@@ -233,7 +239,7 @@ function panelViewport(effect) {
     '<div class="viewport">' +
     '<div class="vp-bar"><span class="vp-logo">LOGO</span></div>' +
     '<div class="vp-body"><i></i><i></i><i></i></div>' +
-    effect.html +
+    (effect.lockScroll ? localize(effect.html) : effect.html) +
     "</div>"
   );
 }
@@ -252,6 +258,9 @@ function renderGrid() {
     const stage = document.createElement("div");
     stage.className = "stage" + (effect.dark ? " dark" : "") + (mode === "panel" ? " stage--panel" : "");
     stage.innerHTML = mode === "panel" ? panelViewport(effect) : effect.html;
+    if (effect.key === "hbl-search-field") {
+      stage.addEventListener("submit", (event) => event.preventDefault());
+    }
     stage.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (link) event.preventDefault();

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>How to Use &amp; FAQ | Hamburger Menu CSS Gallery</title>
-    <meta name="description" content="How to use the Hamburger Menu CSS Gallery, plus answers to common questions: switching between icon morphs and open patterns, changing colors, and dropping the copied HTML, CSS and JS into an existing site." />
+    <meta name="description" content="How to use the Hamburger Menu CSS Gallery, plus answers to common questions: switching between Menu Button and Menu Panel, changing colors, and dropping the copied HTML, CSS and JS into an existing site." />
     <link rel="canonical" href="https://codequest.work/generator/hamburger-menu-gallery/en/howto.html" />
     <link rel="alternate" hreflang="ja" href="https://codequest.work/generator/hamburger-menu-gallery/howto.html" />
     <link rel="alternate" hreflang="en" href="https://codequest.work/generator/hamburger-menu-gallery/en/howto.html" />
@@ -19,12 +19,12 @@
           {
             "@type": "Question",
             "name": "How do I use the copied code?",
-            "acceptedAnswer": { "@type": "Answer", "text": "You get a set of three things: CSS wrapped in a <style> tag, the HTML, and three lines of JavaScript that handle the toggle. Paste it as-is first to confirm the animation, then move the <style> contents into your CSS file and the <script> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header." }
+            "acceptedAnswer": { "@type": "Answer", "text": "You get a set of three things: CSS wrapped in a <style> tag, the HTML, and JavaScript that handles the toggle. Paste it as-is first to confirm the animation, then move the <style> contents into your CSS file and the <script> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header." }
           },
           {
             "@type": "Question",
             "name": "Is JavaScript required?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Only three lines that flip aria-expanded between true and false. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real button element instead." }
+            "acceptedAnswer": { "@type": "Answer", "text": "A short toggle flips aria-expanded between true and false. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real button element instead." }
           },
           {
             "@type": "Question",
@@ -38,7 +38,7 @@
           },
           {
             "@type": "Question",
-            "name": "Can I use the open/close patterns with position: fixed as they are?",
+            "name": "Can I use the Menu Panel designs with position: fixed as they are?",
             "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the gallery each demo appears to stay inside its card, but that is only because the demo frame has a transform, which makes it the reference for fixed positioning. The copied code keeps the real position: fixed for your site. Note that the same rule applies in reverse: if you place the menu inside a parent that has transform or filter, it will not cover the whole screen, so keep it high in the document, right under your header." }
           },
           {
@@ -50,6 +50,11 @@
             "@type": "Question",
             "name": "Are there browsers where some animations do not run?",
             "acceptedAnswer": { "@type": "Answer", "text": "Accordion height reveal animates grid-template-rows, the frosted glass drawer and glass button use backdrop-filter, and the circle reveal uses clip-path. All of these work in current Chrome, Edge, Safari and Firefox, but older browsers may skip the motion. Even then the menu still opens and closes, so nothing breaks functionally." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I stop the page behind the menu from scrolling while it is open?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The menu layout snippets (such as big links and submenus) include a line that sets the body overflow to hidden when the menu opens. To use it in other designs, add the same line to their toggle handler." }
           }
         ]
       }
@@ -69,7 +74,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css?v=20260725a" />
+    <link rel="stylesheet" href="../css/style.css?v=20261201a" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871781946658288" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -90,9 +95,9 @@
     <div class="howto-body">
       <h2>🖱️ Getting started</h2>
       <ol>
-        <li>Use the tabs at the top to switch between <strong>Icon morph (60)</strong> and <strong>Open / close (30)</strong></li>
-        <li><strong>Click the hamburger button inside a card</strong> to play the animation. Click again to close it</li>
-        <li>Narrow things down with the <strong>category chips</strong> — classic, spin, slide, arrows &amp; signs, frame &amp; fill, advanced for icons; drawer, fullscreen, item reveal, dropdown, advanced for open patterns</li>
+        <li>Use the tabs at the top to switch between <strong>Menu Button (60)</strong> and <strong>Menu Panel (60)</strong></li>
+        <li><strong>Click the menu button inside a card</strong> to play the animation. Click again to close it</li>
+        <li>Narrow things down with the <strong>category chips</strong> — classic, spin, slide, arrows &amp; signs, frame &amp; fill, advanced for Menu Button; drawer, fullscreen, item reveal, dropdown, advanced, big links, submenus, grid &amp; photos, contact CTA, search &amp; login, sheets &amp; more for Menu Panel</li>
         <li>When you find one you like, hit <strong>HTML+CSS+JS</strong> to copy it. Clicking a card shows the full code in the sidebar</li>
         <li>Change the <strong>accent and secondary colors</strong> in the sidebar — the preview and the copied code both update, and your choice is saved</li>
         <li>Left too many cards open? Use <strong>Close every open menu</strong> to reset them all at once</li>
@@ -110,30 +115,32 @@
   &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
 &lt;/button&gt;</code></pre>
 
-      <h2>📐 Combining an icon with an open pattern</h2>
-      <p>The two tabs give you separate snippets, but they are designed to be mixed. Swap the button styles of an open pattern (the <code>◯◯__btn</code> rules) for the icon morph you prefer.</p>
+      <h2>📐 Combining a menu button with a menu panel</h2>
+      <p>The two tabs give you separate snippets, but they are designed to be mixed. Swap the button styles of a menu panel (the <code>◯◯__btn</code> rules) for the menu button you prefer.</p>
       <ol>
-        <li>Copy the open pattern you want first</li>
-        <li>Copy an icon morph, then use its <code>span</code> rules to override the button part</li>
-        <li>Keep the class name from the open pattern (<code>◯◯__btn</code>)</li>
+        <li>Copy your chosen design from Menu Panel first</li>
+        <li>Copy a menu button, then use its <code>span</code> rules to override the button part</li>
+        <li>Keep the class name from the menu panel (<code>◯◯__btn</code>)</li>
       </ol>
 
       <h2>❓ FAQ</h2>
       <dl class="faq">
         <dt>Q. How do I use the copied code?</dt>
-        <dd>A. You get a set of three things: CSS wrapped in a <code>&lt;style&gt;</code> tag, the HTML, and three lines of JavaScript that handle the toggle. Paste it as-is first to confirm the animation, then move the <code>&lt;style&gt;</code> contents into your CSS file and the <code>&lt;script&gt;</code> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header.</dd>
+        <dd>A. You get a set of three things: CSS wrapped in a <code>&lt;style&gt;</code> tag, the HTML, and JavaScript that handles the toggle. Paste it as-is first to confirm the animation, then move the <code>&lt;style&gt;</code> contents into your CSS file and the <code>&lt;script&gt;</code> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header.</dd>
         <dt>Q. Is JavaScript required?</dt>
-        <dd>A. Only three lines that flip <code>aria-expanded</code> between true and false. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real <code>button</code> element instead.</dd>
+        <dd>A. A short toggle flips <code>aria-expanded</code> between true and false. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real <code>button</code> element instead.</dd>
         <dt>Q. Why use aria-expanded instead of toggling a class?</dt>
         <dd>A. <code>aria-expanded</code> is the attribute that tells screen readers whether the menu is open. Using it as the CSS selector too means the state lives in exactly one place, so what assistive technology announces can never drift from what is on screen. There is no need for a separate <code>is-open</code> class.</dd>
         <dt>Q. Can I match the colors to my own site?</dt>
         <dd>A. Use the color settings in the sidebar to change the accent and secondary colors — both the preview and the copied code update. Your choice is saved in the browser for next time. Other values such as bar thickness and text color can be edited in the CSS after copying.</dd>
-        <dt>Q. Can I use the open/close patterns with position: fixed as they are?</dt>
+        <dt>Q. Can I use the Menu Panel designs with position: fixed as they are?</dt>
         <dd>A. Yes. In the gallery each demo appears to stay inside its card, but that is only because the demo frame has a <code>transform</code>, which makes it the reference for fixed positioning. The copied code keeps the real <code>position: fixed</code> for your site. Note that the same rule applies in reverse: if you place the menu inside a parent that has <code>transform</code> or <code>filter</code>, it will not cover the whole screen, so keep it high in the document, right under your header.</dd>
         <dt>Q. Can I use these on commercial sites?</dt>
         <dd>A. Yes. The copied code is free to use in personal and commercial projects, and no attribution is required.</dd>
         <dt>Q. Are there browsers where some animations do not run?</dt>
         <dd>A. Accordion height reveal animates <code>grid-template-rows</code>, the frosted glass drawer and glass button use <code>backdrop-filter</code>, and the circle reveal uses <code>clip-path</code>. All of these work in current Chrome, Edge, Safari and Firefox, but older browsers may skip the motion. Even then the menu still opens and closes, so nothing breaks functionally.</dd>
+        <dt>Q. Can I stop the page behind the menu from scrolling while it is open?</dt>
+        <dd>A. The menu layout snippets (such as big links and submenus) include a line that sets the body overflow to hidden when the menu opens. To use it in other designs, add the same line to their toggle handler.</dd>
       </dl>
 
       <h2>🔗 Related tools</h2>

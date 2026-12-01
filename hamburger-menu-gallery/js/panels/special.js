@@ -1,5 +1,5 @@
 
-import { panelHtml, btnCss, A11Y_HIDE_NOTE } from "./shared.js?v=20260725b";
+import { panelHtml, btnCss, A11Y_HIDE_NOTE } from "./shared.js?v=20261201a";
 
 export const SPECIAL_PANELS = [
   {
