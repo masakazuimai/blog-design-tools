@@ -209,7 +209,7 @@
           <h2>検出できる項目</h2>
           <h3>エラー</h3>
           <ul>
-            <li>閉じタグが足りない／閉じタグが余分にある（閉じタグを省略できる要素（li・p など）は除く）</li>
+            <li>閉じタグが足りない／閉じタグが余分にある（&lt;/html&gt;・&lt;/body&gt;・&lt;/li&gt;・&lt;/p&gt; のように、HTMLの決まりでは省略できる閉じタグも、書き忘れとして出します）</li>
             <li>&lt;ul&gt; や &lt;ol&gt; の直下に &lt;li&gt; 以外がある（&lt;li&gt; の親が不正な場合も含む）</li>
             <li>id 属性の重複</li>
             <li>&lt;!DOCTYPE&gt; / &lt;html&gt; / &lt;head&gt; がない</li>

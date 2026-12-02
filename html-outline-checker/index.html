@@ -483,6 +483,7 @@
       const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 
       const OPTIONAL_END = new Set(["html", "head", "body", "li", "dt", "dd", "p", "rt", "rp", "optgroup", "option", "colgroup", "caption", "thead", "tbody", "tfoot", "tr", "td", "th"]);
+      const missingWhy = (name, base) => OPTIONAL_END.has(name) ? `${base}ブラウザが補って表示しますが、書き忘れのもとになるので書いてください。` : base;
 
       function sanitizeForDOM(raw, offsets) {
         let text = raw.replace(/\r\n?/g, "\n").replace(/[\u200B-\u200D\uFEFF]/g, "");
@@ -537,8 +538,7 @@
             }
             while (stack.length - 1 > matching) {
               const top = stack.pop();
-              if (OPTIONAL_END.has(top.name)) continue;
-              addIssue("err", `閉じタグ不足：<${top.name}>`, "開始タグに対応する閉じタグがありません（入れ子順序の逆転）。", `適切な位置に </${top.name}> を追加してください。`, top.start);
+              addIssue("err", `閉じタグ不足：<${top.name}>`, missingWhy(top.name, "開始タグに対応する閉じタグがありません（入れ子順序の逆転）。"), `適切な位置に </${top.name}> を追加してください。`, top.start);
             }
             stack.pop();
             continue;
@@ -557,8 +557,7 @@
           if (/^(script|style|textarea|title|xmp|iframe|noembed|noframes|plaintext)$/.test(name)) rawText = name;
         }
         for (const tag of stack) {
-          if (OPTIONAL_END.has(tag.name)) continue;
-          addIssue("err", `閉じタグ不足：<${tag.name}>`, "開始タグに対応する閉じタグがありません。", `適切な位置に </${tag.name}> を追加してください。`, tag.start);
+          addIssue("err", `閉じタグ不足：<${tag.name}>`, missingWhy(tag.name, "開始タグに対応する閉じタグがありません。"), `適切な位置に </${tag.name}> を追加してください。`, tag.start);
         }
 
         const domOffsets = { index: null };
