@@ -61,165 +61,159 @@
     </script>
     <style>
       :root {
-        --ink: #1f2937;
-        --line: #e5e7eb;
-        --panel: #fff;
-        --bg: #f8fafc;
-        --err: #dc2626;
-        --warn: #d97706;
-        --info: #059669;
+        font: 16px/1.5 system-ui, "Hiragino Sans", sans-serif;
+        color: #1b2430;
+        background: #f0f2f6;
+        --paper: #f0f2f6;
+        --line: #dfe3e8;
+        --primary: #2f6fe0;
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      header {
-        background: #0ea5e9;
-        color: #fff;
-        padding: clamp(16px, 3vw, 28px) 16px;
-      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      header { background: #151823; color: #fff; }
       .header-inner {
-        max-width: 960px;
-        margin: 0 auto;
-      }
-      header h1 {
-        margin: 0;
-        font-size: clamp(20px, 2.4vw, 26px);
-        letter-spacing: -0.02em;
-      }
-      .usage {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 8px 12px 40px;
-        font-size: 16px;
-        line-height: 1.9;
-        color: #334155;
-      }
-      .usage h2 {
-        margin: 32px 0 8px;
-        font-size: 19px;
-        letter-spacing: -0.01em;
-      }
-      .usage h3 {
-        margin: 20px 0 4px;
-        font-size: 16px;
-      }
-      .usage ol,
-      .usage ul {
-        margin: 0;
-        padding-left: 1.4em;
-      }
-      .usage a {
-        color: #0369a1;
-      }
-      .wrap {
+        max-width: 1600px;
+        margin: auto;
+        padding: 16px clamp(16px, 2vw, 26px);
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        padding: 12px;
-      }
-
-      @media (max-width: 767px) {
-        .wrap {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        overflow: hidden;
-      }
-      .card h2 {
-        margin: 0;
-        padding: 10px 12px;
-        font-size: 14px;
-        border-bottom: 1px solid var(--line);
-      }
-      .content {
-        padding: 10px;
-      }
-      .toolbar {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 8px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
         align-items: center;
       }
-      button {
-        padding: 8px 10px;
-        border: 1px solid var(--line);
-        background: #fff;
-        border-radius: 8px;
-        cursor: pointer;
+      h1, h2, h3 { line-height: 1.3; }
+      h1 { margin: 0; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.035em; }
+      h2 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); }
+      h3 { font-size: clamp(16px, 1.4vw, 19px); }
+      .header-inner p { grid-column: 1; margin: 5px 0 0; }
+      .help { grid-column: 2; grid-row: 1 / span 2; color: inherit; text-underline-offset: 3px; }
+      .help:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 2px solid #174cab; outline-offset: 2px; }
+      header :focus-visible { outline-color: #fff; }
+      .workspace { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+      .layout {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 18px clamp(12px, 2vw, 24px) 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 44fr) minmax(0, 24fr) minmax(0, 32fr);
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: "input tree issues";
       }
-      button:hover {
-        background: #f3f4f6;
-      }
-
-      #editor {
-        min-height: 60vh;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 10px;
-        outline: none;
-        white-space: pre-wrap;
-        word-break: break-word;
-        font:
-          13px/1.6 ui-monospace,
-          SFMono-Regular,
-          Menlo,
-          monospace;
-      }
-      #editor style,
-      #editor script {
-        display: none !important;
-      }
-
-      .err,
-      .warn,
-      .info {
-        color: currentColor;
-        font-weight: inherit;
-        letter-spacing: inherit;
-        background: none;
-        padding: 0;
-        line-height: inherit;
-      }
-      .err {
-        color: var(--err);
-      }
-      .warn {
-        color: var(--warn);
-      }
-      .info {
-        color: var(--info);
-      }
-
-      #editor,
-      #editor * {
+      .panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); }
+      .input-panel { grid-area: input; }
+      .tree-panel { grid-area: tree; border-inline-start: 0; }
+      .issues-panel { grid-area: issues; border-inline-start: 0; }
+      .editor-bar, .result-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+      .actions, .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      button { font: inherit; padding: 5px 9px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: inherit; cursor: pointer; }
+      button:hover { background: var(--paper); }
+      .primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+      .primary:hover { background: #245bc0; border-color: #245bc0; }
+      .code-area {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        overflow: hidden;
+        color: #e6e9f2;
+        background: #1d2130;
+        font: 16px/1.5 ui-monospace, Menlo, monospace;
         font-variant-ligatures: none;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        tab-size: 4;
       }
-
-      .issue {
-        border-bottom: 1px solid var(--line);
-        padding: 8px 6px;
+      .gutter { overflow: hidden; padding: 8px 0; min-width: 4ch; color: #8a93ab; text-align: right; }
+      .gutter span { display: block; padding: 0 8px; }
+      .code-stack { position: relative; min-width: 0; min-height: 0; }
+      #editor, #highlight {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 0;
+        font: inherit;
+        font-variant-ligatures: inherit;
+        tab-size: inherit;
+        white-space: pre;
+        overflow-wrap: normal;
+        overflow: scroll;
+        scrollbar-width: none;
       }
-      .sev {
-        font-weight: 700;
-        margin-bottom: 4px;
+      #editor::-webkit-scrollbar, #highlight::-webkit-scrollbar { display: none; }
+      #highlight { pointer-events: none; }
+      #highlight .code-lines { display: block; width: max-content; min-width: 100%; }
+      #highlight .line { display: block; min-height: 1.5em; }
+      #editor { display: block; resize: none; background: transparent; color: transparent; caret-color: #fff; }
+      #editor::selection { background: #426bab99; }
+      #editor:focus-visible { outline: 2px solid #7cc7ff; outline-offset: -2px; }
+      .composing #editor { color: #e6e9f2; }
+      .composing #highlight { visibility: hidden; }
+      .tag { color: #7cc7ff; }
+      .attribute { color: #ffd479; }
+      .value { color: #9be39b; }
+      .comment { color: #8a93ab; }
+      .code-area .err { background: #4a2027; }
+      .code-area .warn { background: #4a3b17; }
+      .gutter .err, .gutter .warn { color: #e6e9f2; }
+      .flash { animation: flash .75s ease-out; }
+      @keyframes flash { from { box-shadow: inset 0 0 0 2px #ffd479; background-color: #4a5874; } }
+      .badge { display: inline-block; border-radius: 5px; padding: 2px 9px; font-weight: 700; white-space: nowrap; }
+      .badge.err { color: #a41928; background: #fde8e8; }
+      .badge.warn, .node.warn { color: #774700; background: #fff3d6; }
+      .summary strong { margin-left: 3px; font-size: 26px; line-height: 1.2; }
+      .result-scroll { overflow: auto; min-height: 0; flex: 1; }
+      .message { margin: 0; padding: 12px 14px; }
+      .stale { background: #fff3d6; color: #774700; }
+      .issues, .tree { margin: 0; padding: 0; list-style: none; }
+      .issues li { padding: 8px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+      .issues li:first-child { border-top: 0; }
+      .issue-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .issue-title { font-weight: 700; margin-top: 2px; }
+      .line-ref { white-space: nowrap; color: #1b2430; background: transparent; }
+      .tree { padding: 10px 16px; }
+      .tree li { margin-inline-start: calc(var(--depth) * clamp(6px, 1vw, 16px)); }
+      .tree li:not(:first-child) { border-inline-start: 1px solid #9ba7bc; }
+      .node { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; padding: 7px; border-bottom: 1px solid var(--line); }
+      .level { color: #334d76; background: #eef2f8; border: 1px solid #a9b8ce; border-radius: 4px; padding: 0 3px; font-family: ui-monospace, Menlo, monospace; }
+      .heading { overflow-wrap: anywhere; }
+      .h1 .heading { font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; }
+      .h2 .heading { font-weight: 600; }
+      .note { grid-column: 2 / -1; font-weight: 700; }
+      @media (width > 768px) {
+        body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+        .workspace { flex: 1; min-height: 395px; }
+        footer { flex-shrink: 0; }
       }
-      small {
-        color: #6b7280;
+      @media (768px < width <= 1100px) {
+        body { display: block; height: auto; }
+        .workspace { min-height: 0; }
+        .layout {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: 50vh 60vh;
+          grid-template-areas: "input input" "tree issues";
+        }
+        .tree-panel, .issues-panel { border-top: 0; }
+        .tree-panel { border-inline-start: 1px solid var(--line); }
       }
-
+      @media (max-width: 768px) {
+        .header-inner { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+        .help { grid-column: 1; grid-row: auto; justify-self: start; }
+        .layout {
+          display: flex;
+          flex-direction: column;
+        }
+        .tree-panel, .issues-panel { border-top: 0; border-inline-start: 1px solid var(--line); }
+        .code-area { flex: none; height: 55vh; }
+        .result-scroll { overflow: visible; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flash { animation: none; }
+      }
       footer {
         display: flex;
         justify-content: flex-start;
@@ -334,63 +328,57 @@
         style="display: none; visibility: hidden"
       ></iframe
     ></noscript>
-    <header>
-      <div class="header-inner">
-        <h1>HTMLアウトラインチェッカー</h1>
-      </div>
-    </header>
-    <main>
-      <div class="wrap">
-        <div class="card">
-          <h2>HTMLを貼り付け（「検証する」ボタンでのみ実行）</h2>
-          <div class="content">
-            <div class="toolbar">
-              <button id="btn-validate">検証する</button>
-              <button id="btn-sample-bad">サンプル</button>
+    <div class="workspace">
+      <header>
+        <div class="header-inner">
+          <h1>HTMLアウトラインチェッカー</h1>
+          <p>HTMLを貼り付けて、見出しの構造とタグの誤りを確かめます。貼ったコードは外に送りません。</p>
+          <a class="help" href="./howto.html">使い方・できること</a>
+        </div>
+      </header>
+      <main class="layout">
+        <section class="panel input-panel" aria-labelledby="input-heading">
+          <div class="editor-bar">
+            <h2 id="input-heading">HTML入力</h2>
+            <div class="actions">
+              <button class="primary" id="btn-validate" type="button">確かめる</button>
+              <button id="btn-sample" type="button">見本を入れる</button>
+              <button id="btn-clear" type="button">消す</button>
             </div>
-            <div id="editor" contenteditable="true" spellcheck="false" aria-label="HTML入力欄"></div>
           </div>
-        </div>
-
-        <div class="card">
-          <h2>検証結果</h2>
-          <div class="content" id="results"></div>
-        </div>
-      </div>
-      <section class="usage">
-        <h2>このツールでできること</h2>
-        <p>HTMLを貼り付けるだけで、見出し階層（h1〜h6）の飛び級や h1 の重複に加えて、閉じタグの過不足・リストの入れ子・id/class の重複・alt や charset の欠落まで検証できる無料ツールです。貼り付けたコードはサーバーに送信されず、すべてブラウザ内で処理されます。</p>
-
-        <h2>使い方</h2>
-        <ol>
-          <li>チェックしたいHTMLをコピーして、上の入力欄に貼り付ける</li>
-          <li>「検証する」ボタンを押す（入力中は自動で走りません）</li>
-          <li>検証結果に出た該当箇所がコード内でハイライトされるので、そこを直す</li>
-        </ol>
-        <p>どう書けばよいか分からないときは「サンプル」ボタンで、わざと崩したHTMLを読み込んで挙動を確認できます。</p>
-
-        <h2>検出できる項目</h2>
-        <h3>エラー</h3>
-        <ul>
-          <li>閉じタグが足りない／閉じタグが余分にある</li>
-          <li>&lt;ul&gt; や &lt;ol&gt; の直下に &lt;li&gt; 以外がある（&lt;li&gt; の親が不正な場合も含む）</li>
-          <li>id 属性の重複</li>
-          <li>&lt;!DOCTYPE&gt; / &lt;html&gt; / &lt;head&gt; がない</li>
-        </ul>
-        <h3>警告</h3>
-        <ul>
-          <li>見出しレベルの飛び級（h2 の次に h4 が来るなど）</li>
-          <li>&lt;h1&gt; が複数ある</li>
-          <li>&lt;title&gt; / &lt;meta charset&gt; / &lt;meta name="viewport"&gt; がない</li>
-          <li>&lt;html lang&gt; が未設定</li>
-          <li>&lt;img&gt; に alt がない</li>
-          <li>class 属性の中で同じクラス名が重複している</li>
-        </ul>
-
-        <h2>関連ページ</h2>
-        <p>エラーの直し方やよくある質問は<a href="/html-outline-checker/">HTMLアウトラインチェッカーの使い方</a>で解説しています。セレクタの書き方を確かめたいときは<a href="../css-selector/">CSSセレクタ一覧</a>もどうぞ。</p>
-      </section>
-    </main>
+          <div class="code-area">
+            <div class="gutter" aria-hidden="true"></div>
+            <div class="code-stack">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea id="editor" spellcheck="false" autocapitalize="off" wrap="off" aria-label="HTML入力欄"></textarea>
+            </div>
+          </div>
+        </section>
+        <section class="panel issues-panel" aria-labelledby="issues-heading">
+          <div class="result-bar">
+            <h2 id="issues-heading">問題</h2>
+            <div class="summary" role="status">
+              <span class="badge err">エラー <strong id="error-count">0</strong></span>
+              <span class="badge warn">警告 <strong id="warning-count">0</strong></span>
+            </div>
+          </div>
+          <div class="result-scroll" role="region" tabindex="0" aria-labelledby="issues-heading">
+            <p class="message stale" role="status" hidden>入力が変わりました。もう一度確かめてください</p>
+            <div id="issues-panel"></div>
+          </div>
+        </section>
+        <section class="panel tree-panel" aria-labelledby="tree-heading">
+          <div class="result-bar">
+            <h2 id="tree-heading">見出しの木</h2>
+            <span class="badge" role="status">見出し <strong id="heading-count">0</strong></span>
+          </div>
+          <div class="result-scroll" role="region" tabindex="0" aria-labelledby="tree-heading">
+            <p class="message stale" role="status" hidden>入力が変わりました。もう一度確かめてください</p>
+            <div id="tree-panel"></div>
+          </div>
+        </section>
+      </main>
+    </div>
     <footer>
       <span>&copy; <span class="cq-year">2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear();</script> HTML Outline Checker | Created by <a href="https://codequest.work/" target="_blank" rel="noopener">CodeQuest.work</a></span>
       <div class="footer-links">
@@ -433,45 +421,30 @@
     </script>
 
     <script>
-      const $ = (s) => document.querySelector(s);
-      const escapeHtml = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const bySeverity = { err: 3, warn: 2, info: 1 };
+      const $ = (selector) => document.querySelector(selector);
+      const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-      function renderWithRanges(raw, ranges) {
-        raw = (raw || "").replace(/\r\n?/g, "\n");
-        ranges.sort((a, b) => (a.start !== b.start ? a.start - b.start : b.end - a.end || bySeverity[b.cls] - bySeverity[a.cls]));
-        const merged = [];
-        let lastEnd = -1;
-        for (const r of ranges) {
-          if (r.start >= r.end) continue;
-          if (r.start < lastEnd) continue;
-          merged.push(r);
-          lastEnd = r.end;
-        }
-        let out = "",
-          i = 0;
-        for (const r of merged) {
-          if (i < r.start) out += escapeHtml(raw.slice(i, r.start));
-          out += `<span class="${r.cls}">${escapeHtml(raw.slice(r.start, r.end))}</span>`;
-          i = r.end;
-        }
-        if (i < raw.length) out += escapeHtml(raw.slice(i));
-        return out.replace(/\t/g, "  ").replace(/\n/g, "<br>").replace(/ {2}/g, " &nbsp;");
-      }
+      function stripWithOffsets(text, pattern, offsets) {
+        const matches = text.matchAll(pattern);
+        const first = matches.next();
+        if (first.done) return text;
+        const parts = [];
+        const retained = [];
+        let cursor = 0;
 
-      function findAllIndices(raw, snippet) {
-        if (!snippet) return [];
-        raw = raw.replace(/\r\n?/g, "\n");
-        const esc = (s) => s.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&");
-        const pattern = esc(snippet).replace(/\s+/g, "\\s+");
-        const re = new RegExp(pattern, "gi");
-        const out = [];
-        let m;
-        while ((m = re.exec(raw)) !== null) {
-          out.push({ start: m.index, end: m.index + m[0].length });
-          if (m.index === re.lastIndex) re.lastIndex++;
+        function keepUntil(end) {
+          parts.push(text.slice(cursor, end));
+          for (let i = cursor; i < end; i++) retained.push(offsets.index?.[i] ?? i);
         }
-        return out;
+
+        for (let next = first; !next.done; next = matches.next()) {
+          const match = next.value;
+          keepUntil(match.index);
+          cursor = match.index + match[0].length;
+        }
+        keepUntil(text.length);
+        offsets.index = retained;
+        return parts.join("");
       }
 
       const RE = {
@@ -479,43 +452,58 @@
         htmlOpen: /<html[^>]*>/i,
         headOpen: /<head[^>]*>/i,
         idAttr: /\bid="([^"]+)"/g,
-        imgOpenTags: /<img\b[^>]*>/gi,
         classAttr: /\bclass\s*=\s*("([^"]*)"|'([^']*)')/gi,
       };
       const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 
-      function sanitizeForDOM(raw) {
+      function sanitizeForDOM(raw, offsets) {
         let text = raw.replace(/\r\n?/g, "\n").replace(/[\u200B-\u200D\uFEFF]/g, "");
         const live = /<!--\s*Code injected by live-server\s*-->[\s\S]*?<\s*\/script\s*>/gi;
         const sRe = /<script\b[\s\S]*?<\/script\s*>/gi;
         const stRe = /<style\b[\s\S]*?<\/style\s*>/gi;
-        text = text.replace(live, "").replace(sRe, "").replace(stRe, "");
+        for (const pattern of [live, sRe, stRe]) {
+          text = stripWithOffsets(text, pattern, offsets);
+        }
         return text;
       }
 
       function analyze(raw) {
         const issues = [];
-        const ranges = [];
-        const addIssue = (cls, title, why, fix) => issues.push({ cls, title, why, fix });
-        const addRanges = (cls, snip) => findAllIndices(raw, snip).forEach((r) => ranges.push({ ...r, cls }));
+        const removed = [...raw.matchAll(/[\u200B-\u200D\uFEFF]/g)].map((match, i) => match.index - i);
+        const originalPosition = (start) => {
+          let low = 0;
+          let high = removed.length;
+          while (low < high) {
+            const middle = Math.floor((low + high) / 2);
+            if (removed[middle] <= start) low = middle + 1;
+            else high = middle;
+          }
+          return start + low;
+        };
+        const addIssue = (cls, title, why, fix, start = 0) => {
+          issues.push({ cls, title, why, fix, start: originalPosition(start) });
+        };
 
         raw = raw.replace(/[\u200B-\u200D\uFEFF]/g, "");
 
         if (!RE.doctype.test(raw)) {
-          addIssue("err", "DOCTYPE がありません", "互換モードになる恐れ。", "先頭に <!DOCTYPE html> を追加してください。");
-          const m = raw.match(RE.htmlOpen);
-          if (m) addRanges("err", m[0]);
+          addIssue("err", "DOCTYPE がありません", "互換モードになる恐れ。", "先頭に <!DOCTYPE html> を追加してください。", raw.match(RE.htmlOpen)?.index);
         }
 
-        const doc = new DOMParser().parseFromString(sanitizeForDOM(raw), "text/html");
+        const domOffsets = { index: null };
+        const sanitized = sanitizeForDOM(raw, domOffsets);
+        const doc = new DOMParser().parseFromString(sanitized, "text/html");
+        const positions = sourceElements(sanitized, doc);
+        const positionOf = (element) => {
+          const start = positions.get(element);
+          return domOffsets.index?.[start] ?? start;
+        };
 
         const htmlEl = doc.documentElement;
         if (!htmlEl) {
           addIssue("err", "<html> 要素が見つかりません", "文書ルートが欠落。", "全体を <html>…</html> で囲んでください。");
         } else if (!htmlEl.getAttribute("lang")) {
-          addIssue("warn", "<html lang> が未設定", "言語推定ができません。", '`<html lang="ja">` を追加してください。');
-          const m = raw.match(RE.htmlOpen);
-          if (m) addRanges("warn", m[0]);
+          addIssue("warn", "<html lang> が未設定", "言語推定ができません。", '`<html lang="ja">` を追加してください。', raw.match(RE.htmlOpen)?.index);
         }
 
         const head = doc.querySelector("head");
@@ -531,19 +519,13 @@
           const hasTitle = !!head.querySelector("title") || hasTitleRaw;
 
           if (!hasCharset) {
-            addIssue("warn", "<meta charset> がありません", "文字化けの原因。", '`<meta charset="utf-8">` を <head> 先頭付近に。');
-            const m = raw.match(RE.headOpen);
-            if (m) addRanges("warn", m[0]);
+            addIssue("warn", "<meta charset> がありません", "文字化けの原因。", '`<meta charset="utf-8">` を <head> 先頭付近に。', raw.match(RE.headOpen)?.index);
           }
           if (!hasViewport) {
-            addIssue("warn", '<meta name="viewport"> がありません', "モバイル表示に影響。", '`<meta name="viewport" content="width=device-width, initial-scale=1">` を追加。');
-            const m = raw.match(RE.headOpen);
-            if (m) addRanges("warn", m[0]);
+            addIssue("warn", '<meta name="viewport"> がありません', "モバイル表示に影響。", '`<meta name="viewport" content="width=device-width, initial-scale=1">` を追加。', raw.match(RE.headOpen)?.index);
           }
           if (!hasTitle) {
-            addIssue("warn", "<title> がありません", "タブ/SEOに影響。", "<head> に <title>…</title> を追加。");
-            const m = raw.match(RE.headOpen);
-            if (m) addRanges("warn", m[0]);
+            addIssue("warn", "<title> がありません", "タブ/SEOに影響。", "<head> に <title>…</title> を追加。", raw.match(RE.headOpen)?.index);
           }
         }
 
@@ -551,15 +533,16 @@
         let mm;
         RE.idAttr.lastIndex = 0;
         while ((mm = RE.idAttr.exec(raw)) !== null) {
-          ids.push({ id: mm[1], start: mm.index, end: mm.index + mm[0].length });
+          ids.push({ id: mm[1], start: mm.index });
           if (mm.index === RE.idAttr.lastIndex) RE.idAttr.lastIndex++;
         }
         const cnt = new Map();
         ids.forEach((x) => cnt.set(x.id, (cnt.get(x.id) || 0) + 1));
         const dups = [...cnt.entries()].filter(([, c]) => c > 1).map(([k]) => k);
         if (dups.length) {
-          addIssue("err", "id 属性が重複しています", `重複: ${dups.join(", ")}`, "重複 id をリネーム/削除してください。");
-          ids.filter((x) => dups.includes(x.id)).forEach((x) => ranges.push({ start: x.start, end: x.end, cls: "err" }));
+          ids.filter((x) => dups.includes(x.id)).forEach((x) => {
+            addIssue("err", "id 属性が重複しています", `重複: ${dups.join(", ")}`, "重複 id をリネーム/削除してください。", x.start);
+          });
         }
 
         doc.querySelectorAll("img").forEach((img) => {
@@ -568,34 +551,20 @@
           const role = img.getAttribute("role");
           const presentational = ariaHidden || role === "presentation" || role === "none";
           if (!presentational && (alt === null || alt.trim() === "")) {
-            addIssue("warn", "<img> に alt がありません", "支援技術に内容が伝わりません。", "意味のある代替テキストを付けてください。");
-            const tags = raw.match(RE.imgOpenTags) || [];
-            const src = img.getAttribute("src");
-            tags.forEach((tag) => {
-              if (src) {
-                const ok = new RegExp(`\\bsrc\\s*=\\s*["']?${src.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}`, "i").test(tag);
-                if (ok) findAllIndices(raw, tag).forEach((r) => ranges.push({ ...r, cls: "warn" }));
-              } else {
-                findAllIndices(raw, tag).forEach((r) => ranges.push({ ...r, cls: "warn" }));
-              }
-            });
+            addIssue("warn", "<img> に alt がありません", "支援技術に内容が伝わりません。", "意味のある代替テキストを付けてください。", positionOf(img));
           }
         });
 
         doc.querySelectorAll("li").forEach((li) => {
           const p = li.parentElement?.tagName?.toLowerCase();
           if (p !== "ul" && p !== "ol") {
-            addIssue("err", "<li> の親が不正", "<li> は <ul>/<ol> 直下のみ可。", "親を変更してください。");
-            const open = li.outerHTML.match(/^<li\b[^>]*>/i)?.[0] || "<li";
-            findAllIndices(raw, open).forEach((r) => ranges.push({ ...r, cls: "err" }));
+            addIssue("err", "<li> の親が不正", "<li> は <ul>/<ol> 直下のみ可。", "親を変更してください。", positionOf(li));
           }
         });
 
         doc.querySelectorAll("ul,ol").forEach((list) => {
           list.querySelectorAll(":scope > *:not(li)").forEach((bad) => {
-            addIssue("err", `${list.tagName.toLowerCase()} 直下に li 以外があります`, `子要素は <li> のみです。`, "余計な要素を <li> 内へ移動。");
-            const open = bad.outerHTML.match(new RegExp(`^<${bad.tagName}\\b[^>]*>`, "i"))?.[0] || `<${bad.tagName}`;
-            findAllIndices(raw, open).forEach((r) => ranges.push({ ...r, cls: "err" }));
+            addIssue("err", `${list.tagName.toLowerCase()} 直下に li 以外があります`, `子要素は <li> のみです。`, "余計な要素を <li> 内へ移動。", positionOf(bad));
           });
         });
 
@@ -603,33 +572,31 @@
         if (hs.length) {
           const h1c = hs.filter((h) => h.tagName === "H1").length;
           if (h1c > 1) {
-            addIssue("warn", `<h1> が ${h1c} 個あります`, "主要見出しは通常1つ。", "他は h2 以降へ。");
-            const h = hs.find((h) => h.tagName === "H1");
-            const open = h?.outerHTML.match(/^<h1\b[^>]*>/i)?.[0] || "<h1";
-            if (open) findAllIndices(raw, open).forEach((r) => ranges.push({ ...r, cls: "warn" }));
+            hs.filter((h) => h.tagName === "H1").slice(1).forEach((h) => {
+              addIssue("warn", `<h1> が ${h1c} 個あります`, "主要見出しは通常1つ。", "他は h2 以降へ。", positionOf(h));
+            });
           }
           let prev = +hs[0].tagName.slice(1);
           for (let i = 1; i < hs.length; i++) {
             const cur = +hs[i].tagName.slice(1);
             if (cur > prev + 1) {
-              addIssue("warn", `見出しレベルの飛び級 (h${prev} → h${cur})`, "1段ずつ降りるのが望ましい。", "中間レベルを追加/調整してください。");
-              const open = hs[i].outerHTML.match(new RegExp(`^<${hs[i].tagName}\\b[^>]*>`, "i"))?.[0] || `<${hs[i].tagName}`;
-              findAllIndices(raw, open).forEach((r) => ranges.push({ ...r, cls: "warn" }));
+              addIssue("warn", `見出しレベルの飛び級 (h${prev} → h${cur})`, "1段ずつ降りるのが望ましい。", "中間レベルを追加/調整してください。", positionOf(hs[i]));
             }
             prev = cur;
           }
         }
 
         (function () {
-          const stripped = raw
-            .replace(/<!--[\s\S]*?-->/g, "")
-            .replace(/<script\b[\s\S]*?<\/script\s*>/gi, "")
-            .replace(/<style\b[\s\S]*?<\/style\s*>/gi, "");
+          const offsets = { index: null };
+          let stripped = stripWithOffsets(raw, /<!--[\s\S]*?-->/g, offsets);
+          stripped = stripWithOffsets(stripped, /<script\b[\s\S]*?<\/script\s*>/gi, offsets);
+          stripped = stripWithOffsets(stripped, /<style\b[\s\S]*?<\/style\s*>/gi, offsets);
 
           const tagRe = /<\/?([a-zA-Z][\w:-]*)([^>]*)>/g;
           const stack = [];
           let m;
           while ((m = tagRe.exec(stripped)) !== null) {
+            const start = offsets.index?.[m.index] ?? m.index;
             const full = m[0];
             const name = m[1].toLowerCase();
             const isEnd = full.startsWith("</");
@@ -637,8 +604,7 @@
 
             if (isEnd) {
               if (!stack.length) {
-                addIssue("err", `不要な閉じタグ </${name}>`, "対応する開始タグがありません。", `不要な </${name}> を削除してください。`);
-                findAllIndices(raw, full).forEach((r) => ranges.push({ ...r, cls: "err" }));
+                addIssue("err", `不要な閉じタグ </${name}>`, "対応する開始タグがありません。", `不要な </${name}> を削除してください。`, start);
                 continue;
               }
               if (stack[stack.length - 1].name === name) {
@@ -646,24 +612,20 @@
               } else {
                 while (stack.length && stack[stack.length - 1].name !== name) {
                   const top = stack.pop();
-                  addIssue("err", `閉じタグ不足：<${top.name}>`, "開始タグに対応する閉じタグがありません（入れ子順序の逆転）。", `適切な位置に </${top.name}> を追加してください。`);
-                  if (top.openSnippet) findAllIndices(raw, top.openSnippet).forEach((r) => ranges.push({ ...r, cls: "err" }));
+                  addIssue("err", `閉じタグ不足：<${top.name}>`, "開始タグに対応する閉じタグがありません（入れ子順序の逆転）。", `適切な位置に </${top.name}> を追加してください。`, top.start);
                 }
                 if (stack.length && stack[stack.length - 1].name === name) {
                   stack.pop();
                 } else {
-                  addIssue("err", `不要な閉じタグ </${name}>`, "対応する開始タグがありません。", `不要な </${name}> を削除してください。`);
-                  findAllIndices(raw, full).forEach((r) => ranges.push({ ...r, cls: "err" }));
+                  addIssue("err", `不要な閉じタグ </${name}>`, "対応する開始タグがありません。", `不要な </${name}> を削除してください。`, start);
                 }
               }
             } else if (!selfClose) {
-              const openSnippet = full.match(new RegExp(`^<${name}\\b[^>]*>`, "i"))?.[0] || full;
-              stack.push({ name, openSnippet });
+              stack.push({ name, start });
             }
           }
           stack.forEach((s) => {
-            addIssue("err", `閉じタグ不足：<${s.name}>`, "開始タグに対応する閉じタグがありません。", `適切な位置に </${s.name}> を追加してください。`);
-            if (s.openSnippet) findAllIndices(raw, s.openSnippet).forEach((r) => ranges.push({ ...r, cls: "err" }));
+            addIssue("err", `閉じタグ不足：<${s.name}>`, "開始タグに対応する閉じタグがありません。", `適切な位置に </${s.name}> を追加してください。`, s.start);
           });
         })();
 
@@ -671,88 +633,291 @@
           RE.classAttr.lastIndex = 0;
           let m;
           while ((m = RE.classAttr.exec(raw)) !== null) {
-            const full = m[0];
             const val = (m[2] ?? m[3] ?? "").trim().replace(/\s+/g, " ");
             if (!val) continue;
             const tokens = val.split(" ");
             const dups = [...new Set(tokens.filter((c, i, a) => a.indexOf(c) !== i))];
             if (!dups.length) continue;
 
-            addIssue("warn", "class 属性に重複があります", `同一要素内で重複: ${dups.join(", ")}`, "重複したクラス名を削除してください。");
-            findAllIndices(raw, full).forEach((attr) => {
-              const txt = raw.slice(attr.start, attr.end);
-              dups.forEach((tok) => {
-                const wordRe = new RegExp(`\\b${tok.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}\\b`, "g");
-                let mm;
-                while ((mm = wordRe.exec(txt)) !== null) {
-                  ranges.push({ start: attr.start + mm.index, end: attr.start + mm.index + mm[0].length, cls: "warn" });
-                  if (mm.index === wordRe.lastIndex) wordRe.lastIndex++;
-                }
-              });
-            });
+            addIssue("warn", "class 属性に重複があります", `同一要素内で重複: ${dups.join(", ")}`, "重複したクラス名を削除してください。", m.index);
           }
         })();
 
-        return { issues, ranges };
+        const headings = hs.map((heading) => ({
+          level: Number(heading.tagName.slice(1)),
+          text: heading.textContent.trim(),
+          start: originalPosition(positionOf(heading) ?? 0),
+        })).sort((a, b) => a.start - b.start);
+        return { issues, headings };
+      }
+
+
+      const editor = $("#editor");
+      const highlight = $("#highlight");
+      const gutter = $(".gutter");
+      const issuePanel = $("#issues-panel");
+      const treePanel = $("#tree-panel");
+      const staleMessages = document.querySelectorAll(".stale");
+      const mobileLayout = matchMedia("(max-width: 768px)");
+      const initialMessage = "HTMLを貼り付けて『確かめる』を押すと、ここに問題と見出しの木が出ます。";
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const bands = new Map();
+      let checkedValue = null;
+      let lineStarts = [0];
+
+      function htmlTokens(raw) {
+        return raw.matchAll(/<!--[\s\S]*?(?:-->|$)|<\/?([a-z][\w:-]*|!doctype)(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>|<!doctype(?=[\s>])[^>]*>/gi);
+      }
+
+      function sourceElements(raw, doc) {
+        let marker = "data-outline-position";
+        while (raw.toLowerCase().includes(marker)) marker += "-x";
+
+        const parts = [];
+        let cursor = 0;
+        let rawText = "";
+        for (const token of htmlTokens(raw)) {
+          const name = token[1]?.toLowerCase();
+          const closing = token[0].startsWith("</");
+          if (rawText) {
+            if (closing && name === rawText) rawText = "";
+            continue;
+          }
+          if (!name || closing) continue;
+          const position = token.index + 1 + name.length;
+          parts.push(raw.slice(cursor, position), " " + marker + '="' + token.index + '" ');
+          cursor = position;
+          if (/^(textarea|title|xmp|iframe|noembed|noframes|plaintext)$/.test(name)) rawText = name;
+        }
+        parts.push(raw.slice(cursor));
+
+        const marked = new DOMParser().parseFromString(parts.join(""), "text/html");
+        const markedElements = [...marked.querySelectorAll("*")];
+        const positions = new WeakMap();
+        [...doc.querySelectorAll("*")].forEach((element, index) => {
+          const match = markedElements[index];
+          if (match?.tagName === element.tagName && match.hasAttribute(marker)) {
+            positions.set(element, Number(match.getAttribute(marker)));
+          }
+        });
+        return positions;
+      }
+
+      function syncScroll() {
+        highlight.scrollTop = gutter.scrollTop = editor.scrollTop;
+        highlight.scrollLeft = editor.scrollLeft;
+      }
+
+      function paintEditor() {
+        const raw = editor.value;
+        const lines = [""];
+        let cursor = 0;
+        lineStarts = [0];
+        for (const match of raw.matchAll(/\n/g)) lineStarts.push(match.index + 1);
+
+        function paint(text, cls) {
+          text.split("\n").forEach((part, index) => {
+            if (index) lines.push("");
+            if (!part) return;
+            const escaped = escapeHtml(part);
+            lines[lines.length - 1] += cls ? '<span class="' + cls + '">' + escaped + "</span>" : escaped;
+          });
+        }
+
+        for (const token of htmlTokens(raw)) {
+          const text = token[0];
+          paint(raw.slice(cursor, token.index));
+          if (text.startsWith("<!--")) {
+            paint(text, "comment");
+          } else {
+            const opening = text.match(/^(<\/?)(!?[\w:-]+)/);
+            paint(opening[1]);
+            paint(opening[2], "tag");
+            const tail = text.slice(opening[0].length);
+            let end = 0;
+            if (opening[2].toLowerCase() !== "!doctype") {
+              for (const attr of tail.matchAll(/([^\s=/'"<>]+)(?:(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'=<>]+))?/g)) {
+                paint(tail.slice(end, attr.index));
+                paint(attr[1], "attribute");
+                if (attr[2]) {
+                  paint(attr[2]);
+                  paint(attr[3], "value");
+                }
+                end = attr.index + attr[0].length;
+              }
+            }
+            paint(tail.slice(end));
+          }
+          cursor = token.index + text.length;
+        }
+        paint(raw.slice(cursor));
+        highlight.innerHTML = '<span class="code-lines">' + lines.map((line, index) =>
+          '<span class="line ' + (bands.get(index + 1) || "") + '">' + line + "</span>"
+        ).join("") + "</span>";
+        gutter.innerHTML = lines.map((_, index) =>
+          '<span class="' + (bands.get(index + 1) || "") + '">' + (index + 1) + "</span>"
+        ).join("");
+        syncScroll();
+      }
+
+      function lineAt(start) {
+        let low = 0;
+        let high = lineStarts.length;
+        while (low + 1 < high) {
+          const middle = Math.floor((low + high) / 2);
+          if (lineStarts[middle] <= start) low = middle;
+          else high = middle;
+        }
+        return low + 1;
+      }
+
+      function lineButton(line) {
+        return '<button type="button" class="line-ref" data-line="' + line + '">' + line + "行目</button>";
+      }
+
+      function showMessage(panel, message) {
+        panel.innerHTML = '<p class="message">' + message + "</p>";
+      }
+
+      function updateCounts(errors, warnings) {
+        $("#error-count").textContent = errors;
+        $("#warning-count").textContent = warnings;
+      }
+
+      function showStaleMessages(visible) {
+        for (const message of staleMessages) message.hidden = !visible;
+      }
+
+      function reset() {
+        checkedValue = null;
+        bands.clear();
+        showStaleMessages(false);
+        updateCounts(0, 0);
+        showMessage(issuePanel, initialMessage);
+        $("#heading-count").textContent = 0;
+        showMessage(treePanel, "確かめると、見出しの並びがここに出ます。");
+        paintEditor();
+      }
+
+      function inputChanged() {
+        bands.clear();
+        showStaleMessages(checkedValue !== null);
+        paintEditor();
+      }
+
+      function jumpToLine(line) {
+        const start = lineStarts[line - 1];
+        if (start === undefined) return;
+        const end = line < lineStarts.length ? lineStarts[line] - 1 : editor.value.length;
+        editor.focus({ preventScroll: true });
+        editor.setSelectionRange(start, end);
+        const lineHeight = parseFloat(getComputedStyle(editor).lineHeight);
+        editor.scrollTop = Math.max(0, (line - 1) * lineHeight - (editor.clientHeight - lineHeight) / 2);
+        editor.scrollLeft = 0;
+        syncScroll();
+        if (mobileLayout.matches) {
+          $(".input-panel").scrollIntoView({ block: "start" });
+        } else {
+          editor.scrollIntoView({ block: "nearest" });
+        }
+        if (reducedMotion.matches) return;
+        for (const row of [highlight.firstElementChild.children[line - 1], gutter.children[line - 1]]) {
+          row.classList.remove("flash");
+          void row.offsetWidth;
+          row.classList.add("flash");
+        }
       }
 
       function renderIssues(issues) {
-        const res = $("#results");
-        if (!issues.length) {
-          res.innerHTML = `<div class="issue">問題は見つかりませんでした。</div>`;
+        const unique = new Map();
+        for (const issue of issues) {
+          const line = lineAt(issue.start);
+          const key = issue.title + "\n" + line;
+          if (!unique.has(key)) unique.set(key, { ...issue, line });
+        }
+        const rows = [...unique.values()].sort((a, b) => a.cls.localeCompare(b.cls) || a.line - b.line);
+        let errors = 0;
+        for (const { cls, line } of rows) {
+          if (cls === "err") errors++;
+          if (!bands.has(line)) bands.set(line, cls);
+        }
+        updateCounts(errors, rows.length - errors);
+        if (!rows.length) {
+          showMessage(issuePanel, "問題は見つかりませんでした。");
           return;
         }
-        res.innerHTML = issues
-          .map(
-            (it) => `
-          <div class="issue">
-            <div class="sev ${it.cls}">${escapeHtml(it.title)}</div>
-            <div>${escapeHtml(it.why)}</div>
-            <div><small>対処: ${escapeHtml(it.fix)}</small></div>
-          </div>`,
-          )
-          .join("");
+        issuePanel.innerHTML = '<ol class="issues">' + rows.map(({ cls, title, why, fix, line }) =>
+          '<li><div class="issue-top"><span class="badge ' + cls + '">' + (cls === "err" ? "エラー" : "警告") +
+          "</span>" + lineButton(line) + '</div><div class="issue-title">' + escapeHtml(title) +
+          "</div><div>" + escapeHtml(why) + "</div><div>直し方：" + escapeHtml(fix) + "</div></li>"
+        ).join("") + "</ol>";
+      }
+
+      function renderTree(headings) {
+        $("#heading-count").textContent = headings.length;
+        if (!headings.length) {
+          showMessage(treePanel, "見出し（h1〜h6）がありません。");
+          return;
+        }
+        let previous = 0;
+        let h1Count = 0;
+        treePanel.innerHTML = '<ol class="tree">' + headings.map(({ level, text, start }) => {
+          const notes = [];
+          if (previous && level > previous + 1) notes.push("飛び級 h" + previous + "→h" + level);
+          if (level === 1 && ++h1Count > 1) notes.push("h1が" + h1Count + "つ目");
+          previous = level;
+          return '<li style="--depth:' + (level - 1) + '"><div class="node h' + level + (notes.length ? " warn" : "") +
+            '"><span class="level">h' + level + '</span><span class="heading">' + escapeHtml(text || "（文字なし）") +
+            "</span>" + lineButton(lineAt(start)) + (notes.length ? '<span class="note">' + notes.join("・") + "</span>" : "") +
+            "</div></li>";
+        }).join("") + "</ol>";
       }
 
       function run() {
-        const editor = $("#editor");
-        const raw = editor.innerText.replace(/\r\n?/g, "\n").replace(/[\u200B-\u200D\uFEFF]/g, "");
-        const { issues, ranges } = analyze(raw);
-        editor.innerHTML = renderWithRanges(raw, ranges);
+        checkedValue = editor.value;
+        const { issues, headings } = analyze(checkedValue);
+        showStaleMessages(false);
+        bands.clear();
         renderIssues(issues);
+        renderTree(headings);
+        paintEditor();
       }
 
-      $("#btn-validate").addEventListener("click", run);
-
-      $("#btn-sample-bad").addEventListener("click", () => {
-        $("#editor").textContent = $("#sample-html").textContent.trim();
+      editor.addEventListener("scroll", syncScroll);
+      editor.addEventListener("input", inputChanged);
+      editor.addEventListener("compositionstart", () => $(".code-area").classList.add("composing"));
+      editor.addEventListener("compositionend", () => {
+        $(".code-area").classList.remove("composing");
+        paintEditor();
       });
-
-      const editorEl = $("#editor");
-      let _norm = false;
-      editorEl.addEventListener("paste", (e) => {
-        e.preventDefault();
-        const text = (e.clipboardData || window.clipboardData).getData("text/plain") || "";
-        const ok = document.execCommand && document.execCommand("insertText", false, text);
-        if (!ok) {
-          const sel = getSelection();
-          if (sel && sel.rangeCount) {
-            const r = sel.getRangeAt(0);
-            r.deleteContents();
-            r.insertNode(document.createTextNode(text));
-            r.collapse(false);
-          } else editorEl.append(document.createTextNode(text));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.isComposing && (event.ctrlKey || event.metaKey)) {
+          event.preventDefault();
+          run();
         }
       });
-      editorEl.addEventListener("input", () => {
-        if (_norm) return;
-        _norm = true;
-        const txt = editorEl.innerText.replace(/\r\n?/g, "\n");
-        editorEl.textContent = txt;
-        _norm = false;
+
+      $("#btn-validate").addEventListener("click", run);
+      $("#btn-sample").addEventListener("click", () => {
+        editor.value = $("#sample-html").textContent.trim().replace(/^ {6}/gm, "");
+        editor.setSelectionRange(0, 0);
+        editor.scrollTop = editor.scrollLeft = 0;
+        inputChanged();
+        editor.focus();
+      });
+      $("#btn-clear").addEventListener("click", () => {
+        editor.value = "";
+        reset();
+        editor.focus();
       });
 
-      editorEl.textContent = "";
+      for (const panel of [issuePanel, treePanel]) {
+        panel.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-line]");
+          if (button) jumpToLine(Number(button.dataset.line));
+        });
+      }
+      reset();
     </script>
   </body>
 </html>

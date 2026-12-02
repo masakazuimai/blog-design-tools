@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-PT6PZ5N2");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>使い方・できること｜HTMLアウトラインチェッカー</title>
+    <meta name="description" content="HTMLアウトラインチェッカーの使い方、見出し階層やタグ構造の確認方法、検出できるエラーと警告を紹介します。" />
+    <link rel="canonical" href="https://codequest.work/generator/html-outline-checker/howto.html" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="CodeQuest.work" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content="使い方・できること｜HTMLアウトラインチェッカー" />
+    <meta property="og:description" content="HTMLアウトラインチェッカーの使い方、見出し階層やタグ構造の確認方法、検出できるエラーと警告を紹介します。" />
+    <meta property="og:url" content="https://codequest.work/generator/html-outline-checker/howto.html" />
+    <meta property="og:image" content="https://codequest.work/generator/html-outline-checker/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HTMLアウトラインチェッカー" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="使い方・できること｜HTMLアウトラインチェッカー" />
+    <meta name="twitter:description" content="HTMLアウトラインチェッカーの使い方、見出し階層やタグ構造の確認方法、検出できるエラーと警告を紹介します。" />
+    <meta name="twitter:image" content="https://codequest.work/generator/html-outline-checker/assets/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://codequest.work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ツール",
+                "item": "https://codequest.work/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "HTMLアウトラインチェッカー",
+                "item": "https://codequest.work/generator/html-outline-checker/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "使い方・できること",
+                "item": "https://codequest.work/generator/html-outline-checker/howto.html"
+              }
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "name": "HTMLアウトラインチェッカーの使い方",
+            "description": "HTMLアウトラインチェッカーの使い方、見出し階層やタグ構造の確認方法、検出できるエラーと警告を紹介します。",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "HTMLを貼り付ける",
+                "text": "ツールを開き、確認したいHTMLを入力欄に貼り付けます。"
+              },
+              {
+                "@type": "HowToStep",
+                "name": "HTMLを確かめる",
+                "text": "「確かめる」を押します。"
+              },
+              {
+                "@type": "HowToStep",
+                "name": "結果を確認する",
+                "text": "「◯行目」を押して入力の該当行を直し、「見出しの木」の列で見出しの並びを確かめます。"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        font: 16px/1.5 system-ui, "Hiragino Sans", sans-serif;
+        color: #1b2430;
+        background: #f0f2f6;
+        --paper: #f0f2f6;
+        --line: #dfe3e8;
+        --primary: #2f6fe0;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      header { background: #151823; color: #fff; }
+      .header-inner {
+        max-width: 1600px;
+        margin: auto;
+        padding: 16px clamp(16px, 2vw, 26px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
+        align-items: center;
+      }
+      h1, h2, h3 { line-height: 1.3; }
+      h1 { margin: 0; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.035em; }
+      h2 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); }
+      h3 { font-size: clamp(16px, 1.4vw, 19px); }
+      .header-inner p { grid-column: 1; margin: 5px 0 0; }
+      :focus-visible { outline: 2px solid #174cab; outline-offset: 2px; }
+      header :focus-visible { outline-color: #fff; }
+      .usage-page { background: #fff; }
+      .usage-page p, .usage-page li { text-wrap: pretty; }
+      .usage-content { max-width: calc(40em + 32px); margin: auto; padding: 24px 16px 40px; line-height: 1.9; }
+      .usage h2 { margin: 32px 0 8px; }
+      .usage h3 { margin: 20px 0 4px; }
+      .usage ol, .usage ul { margin: 0; padding-left: 1.4em; }
+      .usage a { color: #174cab; }
+      .open-tool { display: inline-block; text-decoration: none; }
+      .open-tool { font: inherit; padding: 5px 9px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: inherit; cursor: pointer; }
+      .open-tool { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+      .open-tool:hover { background: #151823; border-color: #151823; }
+      @media (max-width: 768px) {
+        .header-inner { grid-template-columns: minmax(0, 1fr); }
+      }
+      footer {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: center;
+        padding: 24px 40px;
+        color: #64748b;
+        font-size: 1rem;
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+      }
+      footer a {
+        color: inherit;
+      }
+      .footer-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      @media (max-width: 767px) {
+        footer {
+          flex-direction: column;
+          gap: 16px;
+          padding: 24px 16px;
+          text-align: center;
+        }
+        .footer-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871781946658288" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PT6PZ5N2"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <header>
+      <div class="header-inner">
+        <h1>使い方・できること</h1>
+        <p>HTMLアウトラインチェッカー</p>
+      </div>
+    </header>
+    <main class="usage-page">
+      <div class="usage-content">
+        <a class="open-tool" href="./">HTMLアウトラインチェッカーを開く</a>
+        <section class="usage">
+          <h2>このツールでできること</h2>
+          <p>HTMLを貼り付けるだけで、見出し階層（h1〜h6）の飛び級や h1 の重複に加えて、閉じタグの過不足・リストの入れ子・id/class の重複・alt や charset の欠落まで検証できる無料ツールです。貼り付けたコードはサーバーに送信されず、すべてブラウザ内で処理されます。</p>
+
+          <h2>使い方</h2>
+          <ol>
+            <li>チェックしたいHTMLをコピーして、ツールの入力欄に貼り付ける</li>
+            <li>「確かめる」ボタンを押す（入力中は自動で走りません）</li>
+            <li>結果の「◯行目」を押すと入力のその行へ移るので、そこを直す</li>
+            <li>「見出しの木」の列で見出しの並びを確かめる</li>
+          </ol>
+          <p>どう書けばよいか分からないときは「見本を入れる」ボタンで、わざと崩したHTMLを読み込んで挙動を確認できます。</p>
+
+          <h2>検出できる項目</h2>
+          <h3>エラー</h3>
+          <ul>
+            <li>閉じタグが足りない／閉じタグが余分にある</li>
+            <li>&lt;ul&gt; や &lt;ol&gt; の直下に &lt;li&gt; 以外がある（&lt;li&gt; の親が不正な場合も含む）</li>
+            <li>id 属性の重複</li>
+            <li>&lt;!DOCTYPE&gt; / &lt;html&gt; / &lt;head&gt; がない</li>
+          </ul>
+          <h3>警告</h3>
+          <ul>
+            <li>見出しレベルの飛び級（h2 の次に h4 が来るなど）</li>
+            <li>&lt;h1&gt; が複数ある</li>
+            <li>&lt;title&gt; / &lt;meta charset&gt; / &lt;meta name="viewport"&gt; がない</li>
+            <li>&lt;html lang&gt; が未設定</li>
+            <li>&lt;img&gt; に alt がない</li>
+            <li>class 属性の中で同じクラス名が重複している</li>
+          </ul>
+
+          <h2>関連ページ</h2>
+          <ul>
+            <li>エラーの直し方とよくある質問：<a href="/html-outline-checker/">HTMLアウトラインチェッカーの使い方</a></li>
+            <li>セレクタの書き方を確かめる：<a href="../css-selector/">CSSセレクタ一覧</a></li>
+          </ul>
+        </section>
+        <p><a class="open-tool" href="./">HTMLアウトラインチェッカーを開く</a></p>
+      </div>
+    </main>
+    <footer>
+      <span>&copy; <span class="cq-year">2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear();</script> HTML Outline Checker | Created by <a href="https://codequest.work/" target="_blank" rel="noopener">CodeQuest.work</a></span>
+      <div class="footer-links">
+        <a href="https://seo.codequest.work" target="_blank" rel="noopener">Direbase &rarr;</a>
+        <a href="https://codequest.work/tools/" target="_blank" rel="noopener">その他のツール &rarr;</a>
+        <a href="https://orecticdesign.com/feedback/?product=codequest-tool-html-outline-checker" target="_blank" rel="noopener">ご意見・ご要望</a>
+      </div>
+      <span class="cq-feedback-note">いただいた声は次の改善に使います。すべてに返事ができないことがあります。</span>
+    </footer>
+  </body>
+</html>
