@@ -43,7 +43,6 @@ GENRES = {
         "howto_source": "出典の条文",
         "about_html": f'問題と解説は、消防法、危険物の規制に関する政令・規則（{EGOV}）と公的機関の資料をもとに作り、解説ごとに出典を書いています。本番の試験問題そのものではありません。試験の科目と問題数は<a href="https://www.shoubo-shiken.or.jp/kikenbutsu/annai/subject.html" target="_blank" rel="noopener">消防試験研究センター</a>の案内に合わせています。',
         "plate": "火気厳禁",
-        "noindex": True,
         "jibun_app": True,
         "pass_ratio": 0.6,
         "pass_label": "本番の合格ライン（各科目60%）",
