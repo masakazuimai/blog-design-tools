@@ -1,0 +1,16 @@
+<aside class="app-cta app-cta--jibun" data-jibun-cta data-placement="{{placement}}" aria-labelledby="jibun-cta-{{placement}}">
+  <div class="app-cta__body">
+    <p style="margin:0 0 4px;font-weight:700;color:var(--ink-3)">iPhone アプリ「自分の問題集」</p>
+    <h2 class="app-cta__title" id="jibun-cta-{{placement}}">自分で問題を作って、覚えるまで</h2>
+    <ul class="app-cta__points">
+      <li>覚えたい言葉や間違えた問題を、自分で4択の問題にして書き足せます。</li>
+      <li>間違えた問題ほど早く、覚えた問題は間をあけて出ます。</li>
+    </ul>
+    <a class="btn btn--primary app-cta__btn" href="https://codequest.work/app/quiz-maker/quiz" target="_blank" rel="noopener" data-jibun-link>App Store で見る（無料）</a>
+  </div>
+  <figure class="app-cta__qr">
+    <img src="https://codequest.work/generator/quiz-maker/assets/qr-app.svg?v=20261110a" width="148" height="148" alt="App Store のアプリのページを開くQRコード" loading="lazy">
+    <figcaption>iPhone のカメラで読み取ると App Store が開きます。</figcaption>
+  </figure>
+</aside>
+<script>(function(){var b=document.querySelector('[data-jibun-cta][data-placement="{{placement}}"]');if(!b)return;if(/Android/i.test(navigator.userAgent)){b.remove();return;}b.querySelector("[data-jibun-link]").addEventListener("click",function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"quiz_maker_app_click",placement:"quiz_{{placement}}",app:"{{genre_id}}"});});})();</script>

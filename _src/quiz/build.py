@@ -44,6 +44,7 @@ GENRES = {
         "about_html": f'問題と解説は、消防法、危険物の規制に関する政令・規則（{EGOV}）と公的機関の資料をもとに作り、解説ごとに出典を書いています。本番の試験問題そのものではありません。試験の科目と問題数は<a href="https://www.shoubo-shiken.or.jp/kikenbutsu/annai/subject.html" target="_blank" rel="noopener">消防試験研究センター</a>の案内に合わせています。',
         "plate": "火気厳禁",
         "noindex": True,
+        "jibun_app": True,
         "pass_ratio": 0.6,
         "pass_label": "本番の合格ライン（各科目60%）",
         "faq": [
@@ -223,6 +224,13 @@ def app_cta(gid, genre, deck_id, placement):
     })
 
 
+def jibun_cta(gid, genre, placement):
+    """乙4など中止したジャンルの代わりに、公開中の「自分の問題集」アプリへ案内する"""
+    if not genre.get("jibun_app"):
+        return ""
+    return render("jibun-cta.html", {"placement": placement, "genre_id": gid})
+
+
 def robots(genre):
     return "noindex, follow" if genre.get("noindex") else "index, follow"
 
@@ -325,6 +333,7 @@ def build_genre(gid, genre, src_dir):
             "lead": html.escape(d["lead"]),
             "others": others,
             "app_cta": app_cta(gid, genre, d["id"], "complete"),
+            "jibun_cta": jibun_cta(gid, genre, "deck"),
             "qlist": qlist,
             "data": json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"),
             "ver": ASSET_VER,
@@ -414,6 +423,7 @@ def build_genre(gid, genre, src_dir):
         "rows": rows,
         "faq": faq_html,
         "app_cta": app_cta(gid, genre, decks[0]["id"], "top"),
+        "jibun_cta": jibun_cta(gid, genre, "top"),
         "ver": ASSET_VER,
     })
     out_dir.mkdir(parents=True, exist_ok=True)
