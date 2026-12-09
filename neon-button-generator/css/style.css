@@ -100,6 +100,16 @@ footer {
   margin-top: 40px;
 }
 
+.hint a {
+  color: #22d3ee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hint a:hover {
+  color: #67e8f9;
+}
+
 footer a {
   color: #e8eaf0;
   text-decoration: none;
