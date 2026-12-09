@@ -207,6 +207,24 @@
       <p class="hint">使い方・WebGL方式とCSS方式の違い・FAQは<a href="howto.html">使い方ガイド</a>をご覧ください。<br />CSS/SVG版が必要なら<a href="https://codequest.work/generator/liquid-glass-css-generator/">透過リキッドガラスCSSジェネレーター</a>もあります。</p>
     </div>
 
+<style>
+.cq-care{box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:32px auto;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit;text-align:left}
+.cq-care-body{flex:1 1 320px;min-width:0}
+.cq-care-title{margin:0 0 4px;font-size:clamp(16px,2.4vw,18px);font-weight:700;line-height:1.5;color:#1e293b}
+.cq-care-text{margin:0;font-size:16px;line-height:1.7;color:#475569}
+.cq-care-btn{flex:none;display:inline-block;padding:12px 20px;background:#2563eb;color:#fff;border-radius:8px;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none}
+.cq-care-btn:hover,.cq-care-btn:focus-visible{background:#1d4ed8;color:#fff}
+@media (max-width:600px){.cq-care{padding:16px}.cq-care-btn{width:100%;text-align:center;box-sizing:border-box}}
+</style>
+    <aside class="cq-care" aria-label="制作会社さま向けの保守のご案内">
+      <div class="cq-care-body">
+        <p class="cq-care-title">制作会社さまへ：納品後のサイトの保守、お引き受けします</p>
+        <p class="cq-care-text">御社の名前のまま、更新・バックアップ・復旧を裏側で。毎月の診断PDFには御社のロゴを入れてお渡しします。</p>
+      </div>
+      <a class="cq-care-btn" href="https://orecticdesign.com/p/t4" target="_blank" rel="noopener" id="cq-care-btn">保守の案内を見る &rarr;</a>
+    </aside>
+    <script>document.getElementById('cq-care-btn').addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'care_partner_click',from:'liquid-glass-generator'});});</script>
+
     <footer>
       <span>&copy; <span class="cq-year">2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear();</script> Liquid Glassジェネレーター | Created by <a href="https://codequest.work/" target="_blank" rel="noopener">CodeQuest.work</a></span>
       <div class="footer-links">
