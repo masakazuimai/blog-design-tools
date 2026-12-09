@@ -221,16 +221,23 @@ function init() {
   const exportMenu = $("export-menu");
   const exportTrigger = $("export-trigger");
   const exportDrawer = $("export-drawer");
+  let exportCloseTimer = null;
   const openExportDrawer = () => {
+    clearTimeout(exportCloseTimer);
     exportDrawer.hidden = false;
     exportTrigger.setAttribute("aria-expanded", "true");
   };
   const closeExportDrawer = () => {
+    clearTimeout(exportCloseTimer);
     exportDrawer.hidden = true;
     exportTrigger.setAttribute("aria-expanded", "false");
   };
+  const closeExportDrawerSoon = () => {
+    clearTimeout(exportCloseTimer);
+    exportCloseTimer = setTimeout(closeExportDrawer, 250);
+  };
   exportMenu.addEventListener("mouseenter", openExportDrawer);
-  exportMenu.addEventListener("mouseleave", closeExportDrawer);
+  exportMenu.addEventListener("mouseleave", closeExportDrawerSoon);
   exportTrigger.addEventListener("click", (e) => {
     e.stopPropagation();
     openExportDrawer();

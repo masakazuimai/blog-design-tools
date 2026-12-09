@@ -983,6 +983,14 @@ footer a:hover {
 .export-drawer[hidden] {
   display: none;
 }
+.export-drawer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
 .export-item {
   display: flex;
   align-items: center;
