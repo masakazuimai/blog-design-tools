@@ -218,6 +218,11 @@ function init() {
 
   $("btn-delete").addEventListener("click", () => deleteSelected());
 
+  document.querySelectorAll(".toolbar .tool[title]:not(.tpl-btn)").forEach((el) => {
+    el.setAttribute("data-tip", el.getAttribute("title"));
+    el.removeAttribute("title");
+  });
+
   const exportMenu = $("export-menu");
   const exportTrigger = $("export-trigger");
   const exportDrawer = $("export-drawer");
