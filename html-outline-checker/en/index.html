@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-PT6PZ5N2");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free HTML Outline Checker for Headings and Tag Structure</title>
+    <meta name="description" content="Paste your HTML to check heading levels, invalid nesting, duplicate classes, and missing alt text or metadata. Free to use, with all checks run in your browser." />
+    <link rel="canonical" href="https://codequest.work/generator/html-outline-checker/en/" />
+    <link rel="alternate" hreflang="ja" href="https://codequest.work/generator/html-outline-checker/" />
+    <link rel="alternate" hreflang="en" href="https://codequest.work/generator/html-outline-checker/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://codequest.work/generator/html-outline-checker/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://codequest.work/generator/html-outline-checker/en/" />
+    <meta property="og:title" content="Free HTML Outline Checker for Headings and Tag Structure" />
+    <meta property="og:description" content="Check heading levels, invalid nesting, duplicate classes, and missing alt attributes right in your browser." />
+    <meta property="og:image" content="https://codequest.work/generator/html-outline-checker/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HTML Outline Checker" />
+    <meta property="og:site_name" content="CodeQuest.work" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free HTML Outline Checker" />
+    <meta name="twitter:description" content="Check your HTML for skipped heading levels, invalid nesting, duplicate classes, and missing alt attributes." />
+    <meta name="twitter:image" content="https://codequest.work/generator/html-outline-checker/assets/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "HTML Outline Checker",
+        "url": "https://codequest.work/generator/html-outline-checker/en/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web browser",
+        "inLanguage": "en",
+        "description": "A free browser-based tool that checks HTML for heading hierarchy issues, invalid nesting, duplicate classes, and missing alt attributes, charset, or titles.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": ["Heading hierarchy checks", "Invalid nesting detection", "Duplicate class detection", "Missing image alt attribute detection", "Missing document metadata detection", "Local processing in your browser"],
+        "publisher": { "@type": "Organization", "name": "CodeQuest.work", "url": "https://codequest.work/" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://codequest.work/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://codequest.work/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "HTML Outline Checker", "item": "https://codequest.work/generator/html-outline-checker/en/" }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        font: 16px/1.5 system-ui, "Hiragino Sans", sans-serif;
+        color: #1b2430;
+        background: #f0f2f6;
+        --paper: #f0f2f6;
+        --line: #dfe3e8;
+        --primary: #2f6fe0;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      header { background: #151823; color: #fff; }
+      .header-inner {
+        max-width: 1600px;
+        margin: auto;
+        padding: 16px clamp(16px, 2vw, 26px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
+        align-items: center;
+      }
+      h1, h2, h3 { line-height: 1.3; }
+      h1 { margin: 0; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.035em; }
+      h2 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); }
+      h3 { font-size: clamp(16px, 1.4vw, 19px); }
+      .header-inner p { grid-column: 1; margin: 5px 0 0; }
+      .header-links { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+      .help { color: inherit; text-underline-offset: 3px; }
+      .help:hover { text-decoration-thickness: 2px; }
+      .lang-switch { color: inherit; font-size: 1rem; text-underline-offset: 3px; }
+      .lang-switch:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 2px solid #174cab; outline-offset: 2px; }
+      header :focus-visible { outline-color: #fff; }
+      .workspace { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+      .layout {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 18px clamp(12px, 2vw, 24px) 24px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: "input results";
+      }
+      .panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); }
+      .input-panel { grid-area: input; }
+      .results-panel { grid-area: results; border-inline-start: 0; }
+      .editor-bar, .result-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+      .actions, .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      button { font: inherit; padding: 5px 9px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: inherit; cursor: pointer; }
+      button:hover { background: var(--paper); }
+      .primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+      .primary:hover { background: #245bc0; border-color: #245bc0; }
+      .scope-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        padding: 5px 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 16px;
+      }
+      .scope-options { display: flex; flex-wrap: wrap; gap: 4px 1px; }
+      .scope-options label { position: relative; cursor: pointer; }
+      .scope-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .scope-options span { display: block; padding: 2px 8px; background: var(--paper); }
+      .scope-options label:first-child span { border-radius: 5px 0 0 5px; }
+      .scope-options label:last-child span { border-radius: 0 5px 5px 0; }
+      .scope-options input:checked + span { background: var(--primary); color: #fff; }
+      .scope-options input:focus-visible + span { outline: 2px solid #174cab; outline-offset: -2px; }
+      .scope-options input:checked:focus-visible + span { outline-color: #fff; }
+      .scope-note { margin: 0; padding: 6px 14px; font-size: 16px; color: #64748b; }
+      .code-area {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        overflow: hidden;
+        color: #e6e9f2;
+        background: #1d2130;
+        font: 16px/1.5 ui-monospace, Menlo, monospace;
+        font-variant-ligatures: none;
+        tab-size: 4;
+      }
+      .gutter { overflow: hidden; padding: 8px 0; min-width: 4ch; color: #8a93ab; text-align: right; }
+      .gutter span { display: block; padding: 0 8px; }
+      .code-stack { position: relative; min-width: 0; min-height: 0; }
+      #editor, #highlight {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 0;
+        font: inherit;
+        font-variant-ligatures: inherit;
+        tab-size: inherit;
+        white-space: pre;
+        overflow-wrap: normal;
+        overflow: scroll;
+        scrollbar-width: none;
+      }
+      #editor::-webkit-scrollbar, #highlight::-webkit-scrollbar { display: none; }
+      #highlight { pointer-events: none; }
+      #highlight .code-lines { display: block; width: max-content; min-width: 100%; }
+      #highlight .line { display: block; min-height: 1.5em; }
+      #editor { display: block; resize: none; background: transparent; color: transparent; caret-color: #fff; }
+      #editor::selection { background: #426bab99; }
+      #editor:focus-visible { outline: 2px solid #7cc7ff; outline-offset: -2px; }
+      .composing #editor { color: #e6e9f2; }
+      .composing #highlight { visibility: hidden; }
+      .tag { color: #7cc7ff; }
+      .attribute { color: #ffd479; }
+      .value { color: #9be39b; }
+      .comment { color: #8a93ab; }
+      .code-area .err { background: #4a2027; }
+      .code-area .warn { background: #4a3b17; }
+      .gutter .err, .gutter .warn { color: #e6e9f2; }
+      .flash { animation: flash .75s ease-out; }
+      @keyframes flash { from { box-shadow: inset 0 0 0 2px #ffd479; background-color: #4a5874; } }
+      .badge { display: inline-block; border-radius: 5px; padding: 2px 9px; font-weight: 700; white-space: nowrap; }
+      .badge.err { color: #a41928; background: #fde8e8; }
+      .badge.warn, .node.warn { color: #774700; background: #fff3d6; }
+      .summary strong { margin-left: 3px; font-size: 26px; line-height: 1.2; }
+      .result-tabs { display: flex; border-bottom: 1px solid var(--line); }
+      .result-tabs button { padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; }
+      .result-tabs button[aria-selected="true"] { border-bottom-color: var(--primary); font-weight: 700; }
+      .result-tabs button:focus-visible { outline-offset: -4px; }
+      .result-scroll { overflow: auto; min-height: 0; flex: 1; }
+      .message { margin: 0; padding: 12px 14px; }
+      .heading-guide { color: #64748b; }
+      .stale { background: #fff3d6; color: #774700; }
+      .issues, .tree { margin: 0; padding: 0; list-style: none; }
+      .issues li { padding: 8px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+      .issues li:first-child { border-top: 0; }
+      .issue-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .issue-title { font-weight: 700; margin-top: 2px; }
+      .line-ref { white-space: nowrap; color: #1b2430; background: transparent; }
+      .tree { padding: 10px 16px; }
+      .tree li { margin-inline-start: calc(var(--depth) * clamp(6px, 1vw, 16px)); }
+      .tree li:not(:first-child) { border-inline-start: 1px solid #9ba7bc; }
+      .live-results:not([hidden]) { display: contents; }
+      .result-example { padding: 10px 14px 14px; }
+      .example-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .example-body { color: #596779; background: #f8fafc; border: 1px solid var(--line); border-radius: 5px; }
+      .example-body .badge.err { color: #8f4350; background: #f9eded; }
+      .example-body h3 { margin: 0; padding: 8px 14px 0; }
+      .example-body .example-tree-title { border-top: 1px solid var(--line); }
+      .node { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; padding: 7px; border-bottom: 1px solid var(--line); }
+      .level { color: #334d76; background: #eef2f8; border: 1px solid #a9b8ce; border-radius: 4px; padding: 0 3px; font-family: ui-monospace, Menlo, monospace; }
+      .heading { overflow-wrap: anywhere; }
+      .h1 .heading { font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; }
+      .h2 .heading { font-weight: 600; }
+      .note { grid-column: 2 / -1; font-weight: 700; }
+      @media (width > 768px) {
+        body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+        .workspace { flex: 1; min-height: 395px; }
+        footer { flex-shrink: 0; }
+      }
+      @media (768px < width <= 1100px) {
+        body { display: block; height: auto; }
+        .workspace { min-height: 0; }
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: 50vh 60vh;
+          grid-template-areas: "input" "results";
+        }
+        .results-panel { border-top: 0; border-inline-start: 1px solid var(--line); }
+      }
+      @media (max-width: 768px) {
+        .header-inner { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+        .header-links { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+        .layout {
+          display: flex;
+          flex-direction: column;
+        }
+        .results-panel { border-top: 0; border-inline-start: 1px solid var(--line); }
+        .input-panel { height: 55vh; }
+        .result-scroll { overflow: visible; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flash { animation: none; }
+      }
+      footer {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: center;
+        padding: 24px 40px;
+        color: #64748b;
+        font-size: 1rem;
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+      }
+      footer a {
+        color: inherit;
+      }
+      .footer-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      @media (max-width: 767px) {
+        footer {
+          flex-direction: column;
+          gap: 16px;
+          padding: 24px 16px;
+          text-align: center;
+        }
+        .footer-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+    <style>
+      .footer-ad {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 0;
+        width: 320px;
+        overflow: hidden;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      .footer-ad.is-closed { display: none; }
+      .ad-widget__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+      .ad-widget__label {
+        color: #64748b;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        background: #f1f5f9;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .ad-widget__close {
+        appearance: none;
+        border: none;
+        background: #f1f5f9;
+        color: #64748b;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        font-size: 12px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s, color 0.2s;
+      }
+      .ad-widget__close:hover { background: #e2e8f0; color: #1e293b; }
+      .footer-ad ins.adsbygoogle { display: block; width: 320px; height: 100px; }
+      @media screen and (max-width: 768px) {
+        .footer-ad {
+          position: static;
+          align-self: center;
+          margin: 24px auto 0;
+          gap: 0;
+          padding: 0;
+          background: none;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          z-index: auto;
+        }
+        .footer-ad.is-closed { display: flex; }
+        .ad-widget__head { display: none; }
+        .footer-ad ins.adsbygoogle { width: 320px; height: 100px; }
+      }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871781946658288" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PT6PZ5N2"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <div class="workspace">
+      <header>
+        <div class="header-inner">
+          <h1>HTML Outline Checker</h1>
+          <p>Paste your HTML to check the heading structure and spot tag errors. Your code stays in your browser.</p>
+          <nav class="header-links">
+            <a class="help" href="howto.html">How to use</a>
+            <a class="lang-switch" href="../" hreflang="ja" lang="ja">日本語</a>
+          </nav>
+        </div>
+      </header>
+      <main class="layout">
+        <section class="panel input-panel" aria-labelledby="input-heading">
+          <div class="editor-bar">
+            <h2 id="input-heading">HTML input</h2>
+            <div class="actions">
+              <button class="primary" id="btn-validate" type="button">Check HTML</button>
+              <button id="btn-sample" type="button">Load sample</button>
+              <button id="btn-clear" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="scope-bar">
+            <span id="scope-label">Check scope</span>
+            <div class="scope-options" role="radiogroup" aria-labelledby="scope-label">
+              <label><input type="radio" name="scope" value="page" checked /><span>Full page (website)</span></label>
+              <label><input type="radio" name="scope" value="article" /><span>Article body (blog)</span></label>
+            </div>
+          </div>
+          <div class="code-area">
+            <div class="gutter" aria-hidden="true"></div>
+            <div class="code-stack">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea id="editor" spellcheck="false" autocapitalize="off" wrap="off" aria-label="HTML editor"></textarea>
+            </div>
+          </div>
+        </section>
+        <section class="panel results-panel" aria-label="Results">
+          <div class="result-scroll result-example" id="result-example">
+            <div class="example-header">
+              <h2>Example</h2>
+              <button class="primary" id="btn-try-sample" type="button">Try the sample</button>
+            </div>
+            <div class="example-body">
+              <h3>2 errors</h3>
+              <ol class="issues">
+                <li>
+                  <span class="badge err">Error</span>
+                  <div class="issue-title">Missing closing tag for &lt;div&gt;</div>
+                  <div>Add &lt;/div&gt; in the appropriate place.</div>
+                </li>
+                <li>
+                  <span class="badge err">Error</span>
+                  <div class="issue-title">ul contains a child other than li</div>
+                  <div>Move the extra element inside an &lt;li&gt;.</div>
+                </li>
+              </ol>
+              <h3 class="example-tree-title">Heading tree</h3>
+              <ol class="tree">
+                <li style="--depth:0"><div class="node h1"><span class="level">h1</span><span class="heading">Article title</span></div></li>
+                <li style="--depth:1"><div class="node h2"><span class="level">h2</span><span class="heading">Introduction</span></div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="live-results" hidden>
+            <div class="result-bar">
+              <div class="summary" role="status">
+                <span class="badge err">Error <strong id="error-count">0</strong></span>
+                <span class="badge warn">Warning <strong id="warning-count">0</strong></span>
+              </div>
+            </div>
+            <p class="scope-note" id="scope-note" hidden>Checked as an article body. Full-page checks like DOCTYPE and head were skipped.</p>
+            <div class="result-tabs" role="tablist" aria-label="Result views">
+              <button type="button" role="tab" id="issues-tab" aria-selected="true" aria-controls="issues-result">Issues <span id="issue-count">0</span></button>
+              <button type="button" role="tab" id="headings-tab" aria-selected="false" aria-controls="headings-result" tabindex="-1">Headings <span id="heading-count">0</span></button>
+            </div>
+            <div class="result-scroll" id="issues-result" role="tabpanel" tabindex="0" aria-labelledby="issues-tab">
+              <p class="message stale" role="status" hidden>The HTML has changed. Run the check again.</p>
+              <div id="issues-panel"></div>
+            </div>
+            <div class="result-scroll" id="headings-result" role="tabpanel" tabindex="0" aria-labelledby="headings-tab" hidden>
+              <p class="message heading-guide">Headings (h1–h6) appear in source order. More indentation indicates a lower heading level.</p>
+              <p class="message stale" role="status" hidden>The HTML has changed. Run the check again.</p>
+              <div id="tree-panel"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <span>&copy; <span class="cq-year">2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear();</script> HTML Outline Checker | Created by <a href="https://codequest.work/" target="_blank" rel="noopener">CodeQuest.work</a></span>
+      <div class="footer-links">
+        <a href="https://seo.codequest.work" target="_blank" rel="noopener">Direbase &rarr;</a>
+        <a href="https://codequest.work/tools/" target="_blank" rel="noopener">More tools &rarr;</a>
+        <a href="https://orecticdesign.com/feedback/?product=codequest-tool-html-outline-checker" target="_blank" rel="noopener">Feedback</a>
+      </div>
+      <span class="cq-feedback-note">We use your feedback to improve the tools. We may not be able to reply to every message.</span>
+    </footer>
+
+    <script id="sample-html" type="text/plain">
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <!-- Charset omitted -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Title omitted -->
+      </head>
+      <body>
+
+      <section>
+      <div class="a">
+      </section>
+      </div>
+
+      <ul>
+        <div>Invalid: div directly inside ul</div>
+        <li>OK</li>
+      </ul>
+
+      <div class="btn btn primary btn">Duplicate class example</div>
+
+      <img src="a.jpg"> <!-- No alt attribute -->
+
+      <h1>Heading 1</h1>
+      <h3>Skipped to heading 3</h3>
+
+      </body>
+      </html>
+    </script>
+
+    <script>
+      const $ = (selector) => document.querySelector(selector);
+      const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      function stripWithOffsets(text, pattern, offsets) {
+        const matches = text.matchAll(pattern);
+        const first = matches.next();
+        if (first.done) return text;
+        const parts = [];
+        const retained = [];
+        let cursor = 0;
+
+        function keepUntil(end) {
+          parts.push(text.slice(cursor, end));
+          for (let i = cursor; i < end; i++) retained.push(offsets.index?.[i] ?? i);
+        }
+
+        for (let next = first; !next.done; next = matches.next()) {
+          const match = next.value;
+          keepUntil(match.index);
+          cursor = match.index + match[0].length;
+        }
+        keepUntil(text.length);
+        offsets.index = retained;
+        return parts.join("");
+      }
+
+      const RE = {
+        doctype: /^\s*<!doctype html(?=[\s>])/i,
+        attribute: /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r >]+)))?/g,
+        classAttr: /\bclass\s*=\s*("([^"]*)"|'([^']*)')/gi,
+      };
+      const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+      const OPTIONAL_END = new Set(["html", "head", "body", "li", "dt", "dd", "p", "rt", "rp", "optgroup", "option", "colgroup", "caption", "thead", "tbody", "tfoot", "tr", "td", "th"]);
+      const missingWhy = (name, base) => OPTIONAL_END.has(name) ? `${base} The browser can infer this closing tag. Add it explicitly to avoid omissions.` : base;
+
+      function sanitizeForDOM(raw, offsets) {
+        let text = raw.replace(/\r\n?/g, "\n").replace(/[\u200B-\u200D\uFEFF]/g, "");
+        const live = /<!--\s*Code injected by live-server\s*-->[\s\S]*?<\s*\/script\s*>/gi;
+        const sRe = /<script\b[\s\S]*?<\/script\s*>/gi;
+        const stRe = /<style\b[\s\S]*?<\/style\s*>/gi;
+        for (const pattern of [live, sRe, stRe]) {
+          text = stripWithOffsets(text, pattern, offsets);
+        }
+        return text;
+      }
+
+      function analyze(raw, wholePage) {
+        const issues = [];
+        const removed = [...raw.matchAll(/[\u200B-\u200D\uFEFF]/g)].map((match, i) => match.index - i);
+        const originalPosition = (start) => {
+          let low = 0;
+          let high = removed.length;
+          while (low < high) {
+            const middle = Math.floor((low + high) / 2);
+            if (removed[middle] <= start) low = middle + 1;
+            else high = middle;
+          }
+          return start + low;
+        };
+        const addIssue = (cls, title, why, fix, start = 0) => {
+          issues.push({ cls, title, why, fix, start: originalPosition(start) });
+        };
+
+        raw = raw.replace(/[\u200B-\u200D\uFEFF]/g, "");
+
+        const openingTags = new Map();
+        const ids = [];
+        const stack = [];
+        let rawText = "";
+        for (const token of htmlTokens(raw)) {
+          const name = token[1]?.toLowerCase();
+          const full = token[0];
+          const start = token.index;
+          const closing = full.startsWith("</");
+          if (rawText) {
+            if (rawText === "plaintext" || !closing || name !== rawText) continue;
+            rawText = "";
+          }
+          if (!name || name === "!doctype") continue;
+
+          if (closing) {
+            const matching = stack.findLastIndex((tag) => tag.name === name);
+            if (matching === -1) {
+              addIssue("err", `Unexpected closing tag </${name}>`, "There is no matching opening tag.", `Remove the extra </${name}>.`, start);
+              continue;
+            }
+            while (stack.length - 1 > matching) {
+              const top = stack.pop();
+              addIssue("err", `Missing closing tag for <${top.name}>`, missingWhy(top.name, "The opening tag is missing its closing tag because the tags close out of order."), `Add </${top.name}> in the appropriate place.`, top.start);
+            }
+            stack.pop();
+            continue;
+          }
+
+          if (!openingTags.has(name)) openingTags.set(name, start);
+          const attrStart = name.length + 1;
+          const attrs = full.slice(attrStart, -1);
+          for (const attr of attrs.matchAll(RE.attribute)) {
+            if (attr[1].toLowerCase() !== "id") continue;
+            ids.push({ id: attr[2] ?? attr[3] ?? attr[4] ?? "", start: start + attrStart + attr.index });
+          }
+
+          if (VOID.has(name) || /\/\s*>$/.test(full)) continue;
+          stack.push({ name, start });
+          if (/^(script|style|textarea|title|xmp|iframe|noembed|noframes|plaintext)$/.test(name)) rawText = name;
+        }
+        for (const tag of stack) {
+          addIssue("err", `Missing closing tag for <${tag.name}>`, missingWhy(tag.name, "The opening tag has no matching closing tag."), `Add </${tag.name}> in the appropriate place.`, tag.start);
+        }
+
+        const domOffsets = { index: null };
+        const sanitized = sanitizeForDOM(raw, domOffsets);
+        const doc = new DOMParser().parseFromString(sanitized, "text/html");
+        const positions = sourceElements(sanitized, doc);
+        const positionOf = (element) => {
+          const start = positions.get(element);
+          return domOffsets.index?.[start] ?? start;
+        };
+
+        if (wholePage) {
+          const htmlStart = openingTags.get("html");
+          const headStart = openingTags.get("head");
+          if (!RE.doctype.test(raw)) {
+            addIssue("err", "Missing DOCTYPE", "The browser may render the page in quirks mode.", "Add <!DOCTYPE html> at the top of the document.", htmlStart);
+          }
+
+          const htmlEl = doc.documentElement;
+          if (htmlStart === undefined) {
+            addIssue("err", "Missing <html> element", "The document has no root element.", "Wrap the document in <html>…</html>.");
+          }
+          if (!htmlEl.getAttribute("lang")) {
+            addIssue("warn", "Missing lang attribute on <html>", "The document language is unspecified.", 'Set the document language with a tag like `<html lang="en">`.', htmlStart);
+          }
+
+          const head = headStart === undefined ? null : doc.querySelector("head");
+          const hasCharsetRaw = /<meta[^>]*\bcharset\b/i.test(raw);
+          const hasViewportRaw = /<meta[^>]*\bname\s*=\s*["']viewport["']/i.test(raw);
+          const hasTitleRaw = /<title\b[^>]*>[\s\S]*?<\/title>/i.test(raw);
+
+          if (!head) {
+            addIssue("err", "Missing <head> element", "The document has no place for its metadata.", "Add <head>…</head> directly inside <html>.");
+          }
+
+          const hasCharset = !!head?.querySelector("meta[charset]") || hasCharsetRaw;
+          const hasViewport = !!head?.querySelector("meta[name=viewport]") || hasViewportRaw;
+          const hasTitle = !!head?.querySelector("title") || hasTitleRaw;
+
+          if (!hasCharset) {
+            addIssue("warn", "Missing <meta charset>", "Text may display with incorrect characters.", 'Add `<meta charset="utf-8">` near the start of <head>.', headStart);
+          }
+          if (!hasViewport) {
+            addIssue("warn", 'Missing <meta name="viewport">', "The page may display incorrectly on mobile devices.", 'Add `<meta name="viewport" content="width=device-width, initial-scale=1">`.', headStart);
+          }
+          if (!hasTitle) {
+            addIssue("warn", "Missing <title>", "Page titles help identify browser tabs and search results.", "Add <title>…</title> inside <head>.", headStart);
+          }
+        }
+
+        const cnt = new Map();
+        ids.forEach((x) => cnt.set(x.id, (cnt.get(x.id) || 0) + 1));
+        const dups = [...cnt.entries()].filter(([, c]) => c > 1).map(([k]) => k);
+        if (dups.length) {
+          ids.filter((x) => dups.includes(x.id)).forEach((x) => {
+            addIssue("err", "Duplicate id attributes", `Repeated IDs: ${dups.join(", ")}`, "Rename or remove the duplicate IDs.", x.start);
+          });
+        }
+
+        doc.querySelectorAll("img").forEach((img) => {
+          const ariaHidden = img.getAttribute("aria-hidden") === "true";
+          const role = img.getAttribute("role");
+          const presentational = ariaHidden || role === "presentation" || role === "none";
+          if (!presentational && !img.hasAttribute("alt")) {
+            addIssue("warn", "Missing alt attribute on <img>", "Assistive technology can't convey the image's content.", 'Add descriptive alt text for informative images or use alt="" for decorative images.', positionOf(img));
+          }
+        });
+
+        doc.querySelectorAll("li").forEach((li) => {
+          const p = li.parentElement?.tagName?.toLowerCase();
+          if (p !== "ul" && p !== "ol") {
+            addIssue("err", "Invalid parent for <li>", "A list item must be directly inside a <ul> or <ol>.", "Move the list item into a <ul> or <ol>.", positionOf(li));
+          }
+        });
+
+        doc.querySelectorAll("ul,ol").forEach((list) => {
+          list.querySelectorAll(":scope > *:not(li)").forEach((bad) => {
+            addIssue("err", `${list.tagName.toLowerCase()} contains a child other than li`, `Only <li> elements are allowed as direct children.`, "Move the extra element inside an <li>.", positionOf(bad));
+          });
+        });
+
+        const hs = [...doc.querySelectorAll("h1,h2,h3,h4,h5,h6")];
+        if (hs.length) {
+          const h1c = hs.filter((h) => h.tagName === "H1").length;
+          if (h1c > 1) {
+            hs.filter((h) => h.tagName === "H1").slice(1).forEach((h) => {
+              addIssue("warn", `Found ${h1c} <h1> elements`, "A page usually has one main heading.", "Use h2 or lower levels for the other headings.", positionOf(h));
+            });
+          }
+          let prev = +hs[0].tagName.slice(1);
+          for (let i = 1; i < hs.length; i++) {
+            const cur = +hs[i].tagName.slice(1);
+            if (cur > prev + 1) {
+              addIssue("warn", `Skipped heading level (h${prev} → h${cur})`, "Nest headings one level at a time.", "Add the missing level or adjust the heading levels.", positionOf(hs[i]));
+            }
+            prev = cur;
+          }
+        }
+
+        (function () {
+          RE.classAttr.lastIndex = 0;
+          let m;
+          while ((m = RE.classAttr.exec(raw)) !== null) {
+            const val = (m[2] ?? m[3] ?? "").trim().replace(/\s+/g, " ");
+            if (!val) continue;
+            const tokens = val.split(" ");
+            const dups = [...new Set(tokens.filter((c, i, a) => a.indexOf(c) !== i))];
+            if (!dups.length) continue;
+
+            addIssue("warn", "Duplicate class names", `Repeated on the same element: ${dups.join(", ")}`, "Remove the repeated class names.", m.index);
+          }
+        })();
+
+        const headings = hs.map((heading) => ({
+          level: Number(heading.tagName.slice(1)),
+          text: heading.textContent.trim(),
+          start: originalPosition(positionOf(heading) ?? 0),
+        })).sort((a, b) => a.start - b.start);
+        return { issues, headings };
+      }
+
+
+      const editor = $("#editor");
+      const highlight = $("#highlight");
+      const gutter = $(".gutter");
+      const scopeOptions = $(".scope-options");
+      const articleScope = $('input[name="scope"][value="article"]');
+      const scopeNote = $("#scope-note");
+      const issuePanel = $("#issues-panel");
+      const treePanel = $("#tree-panel");
+      const staleMessages = document.querySelectorAll(".stale");
+      const mobileLayout = matchMedia("(max-width: 768px)");
+      const resultExample = $("#result-example");
+      const liveResults = $(".live-results");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const bands = new Map();
+      let checkedValue = null;
+      let lineStarts = [0];
+
+      function htmlTokens(raw) {
+        return raw.matchAll(/<!--[\s\S]*?(?:-->|$)|<\/?([a-z][\w:-]*|!doctype)(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>|<!doctype(?=[\s>])[^>]*>/gi);
+      }
+
+      function sourceElements(raw, doc) {
+        let marker = "data-outline-position";
+        while (raw.toLowerCase().includes(marker)) marker += "-x";
+
+        const parts = [];
+        let cursor = 0;
+        let rawText = "";
+        for (const token of htmlTokens(raw)) {
+          const name = token[1]?.toLowerCase();
+          const closing = token[0].startsWith("</");
+          if (rawText) {
+            if (closing && name === rawText) rawText = "";
+            continue;
+          }
+          if (!name || closing) continue;
+          const position = token.index + 1 + name.length;
+          parts.push(raw.slice(cursor, position), " " + marker + '="' + token.index + '" ');
+          cursor = position;
+          if (/^(textarea|title|xmp|iframe|noembed|noframes|plaintext)$/.test(name)) rawText = name;
+        }
+        parts.push(raw.slice(cursor));
+
+        const marked = new DOMParser().parseFromString(parts.join(""), "text/html");
+        const markedElements = [...marked.querySelectorAll("*")];
+        const positions = new WeakMap();
+        [...doc.querySelectorAll("*")].forEach((element, index) => {
+          const match = markedElements[index];
+          if (match?.tagName === element.tagName && match.hasAttribute(marker)) {
+            positions.set(element, Number(match.getAttribute(marker)));
+          }
+        });
+        return positions;
+      }
+
+      function syncScroll() {
+        highlight.scrollTop = gutter.scrollTop = editor.scrollTop;
+        highlight.scrollLeft = editor.scrollLeft;
+      }
+
+      function paintEditor() {
+        const raw = editor.value;
+        const lines = [""];
+        let cursor = 0;
+        lineStarts = [0];
+        for (const match of raw.matchAll(/\n/g)) lineStarts.push(match.index + 1);
+
+        function paint(text, cls) {
+          text.split("\n").forEach((part, index) => {
+            if (index) lines.push("");
+            if (!part) return;
+            const escaped = escapeHtml(part);
+            lines[lines.length - 1] += cls ? '<span class="' + cls + '">' + escaped + "</span>" : escaped;
+          });
+        }
+
+        for (const token of htmlTokens(raw)) {
+          const text = token[0];
+          paint(raw.slice(cursor, token.index));
+          if (text.startsWith("<!--")) {
+            paint(text, "comment");
+          } else {
+            const opening = text.match(/^(<\/?)(!?[\w:-]+)/);
+            paint(opening[1]);
+            paint(opening[2], "tag");
+            const tail = text.slice(opening[0].length);
+            let end = 0;
+            if (opening[2].toLowerCase() !== "!doctype") {
+              for (const attr of tail.matchAll(/([^\s=/'"<>]+)(?:(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'=<>]+))?/g)) {
+                paint(tail.slice(end, attr.index));
+                paint(attr[1], "attribute");
+                if (attr[2]) {
+                  paint(attr[2]);
+                  paint(attr[3], "value");
+                }
+                end = attr.index + attr[0].length;
+              }
+            }
+            paint(tail.slice(end));
+          }
+          cursor = token.index + text.length;
+        }
+        paint(raw.slice(cursor));
+        highlight.innerHTML = '<span class="code-lines">' + lines.map((line, index) =>
+          '<span class="line ' + (bands.get(index + 1) || "") + '">' + line + "</span>"
+        ).join("") + "</span>";
+        gutter.innerHTML = lines.map((_, index) =>
+          '<span class="' + (bands.get(index + 1) || "") + '">' + (index + 1) + "</span>"
+        ).join("");
+        syncScroll();
+      }
+
+      function lineAt(start) {
+        let low = 0;
+        let high = lineStarts.length;
+        while (low + 1 < high) {
+          const middle = Math.floor((low + high) / 2);
+          if (lineStarts[middle] <= start) low = middle;
+          else high = middle;
+        }
+        return low + 1;
+      }
+
+      function lineButton(line) {
+        return '<button type="button" class="line-ref" data-line="' + line + '">' + "Line " + line + "</button>";
+      }
+
+      function showMessage(panel, message) {
+        panel.innerHTML = '<p class="message">' + message + "</p>";
+      }
+
+      function updateCounts(errors, warnings) {
+        $("#error-count").textContent = errors;
+        $("#warning-count").textContent = warnings;
+        $("#issue-count").textContent = errors + warnings;
+      }
+
+      function showStaleMessages(visible) {
+        for (const message of staleMessages) message.hidden = !visible;
+      }
+
+      function reset() {
+        checkedValue = null;
+        scopeNote.hidden = true;
+        bands.clear();
+        showStaleMessages(false);
+        updateCounts(0, 0);
+        resultExample.hidden = false;
+        liveResults.hidden = true;
+        issuePanel.replaceChildren();
+        $("#heading-count").textContent = 0;
+        treePanel.replaceChildren();
+        paintEditor();
+      }
+
+      function inputChanged() {
+        bands.clear();
+        showStaleMessages(checkedValue !== null);
+        paintEditor();
+      }
+
+      function jumpToLine(line) {
+        const start = lineStarts[line - 1];
+        if (start === undefined) return;
+        const end = line < lineStarts.length ? lineStarts[line] - 1 : editor.value.length;
+        editor.focus({ preventScroll: true });
+        editor.setSelectionRange(start, end);
+        const lineHeight = parseFloat(getComputedStyle(editor).lineHeight);
+        editor.scrollTop = Math.max(0, (line - 1) * lineHeight - (editor.clientHeight - lineHeight) / 2);
+        editor.scrollLeft = 0;
+        syncScroll();
+        if (mobileLayout.matches) {
+          $(".input-panel").scrollIntoView({ block: "start" });
+        } else {
+          editor.scrollIntoView({ block: "nearest" });
+        }
+        if (reducedMotion.matches) return;
+        for (const row of [highlight.firstElementChild.children[line - 1], gutter.children[line - 1]]) {
+          row.classList.remove("flash");
+          void row.offsetWidth;
+          row.classList.add("flash");
+        }
+      }
+
+      function renderIssues(issues) {
+        const unique = new Map();
+        for (const issue of issues) {
+          const line = lineAt(issue.start);
+          const key = issue.title + "\n" + line;
+          if (!unique.has(key)) unique.set(key, { ...issue, line });
+        }
+        const rows = [...unique.values()].sort((a, b) => a.cls.localeCompare(b.cls) || a.line - b.line);
+        let errors = 0;
+        for (const { cls, line } of rows) {
+          if (cls === "err") errors++;
+          if (!bands.has(line)) bands.set(line, cls);
+        }
+        updateCounts(errors, rows.length - errors);
+        if (!rows.length) {
+          showMessage(issuePanel, "No issues found.");
+          return;
+        }
+        issuePanel.innerHTML = '<ol class="issues">' + rows.map(({ cls, title, why, fix, line }) =>
+          '<li><div class="issue-top"><span class="badge ' + cls + '">' + (cls === "err" ? "Error" : "Warning") +
+          "</span>" + lineButton(line) + '</div><div class="issue-title">' + escapeHtml(title) +
+          "</div><div>" + escapeHtml(why) + "</div><div>Fix: " + escapeHtml(fix) + "</div></li>"
+        ).join("") + "</ol>";
+      }
+
+      function renderTree(headings) {
+        $("#heading-count").textContent = headings.length;
+        if (!headings.length) {
+          showMessage(treePanel, "No headings (h1–h6) found.");
+          return;
+        }
+        let previous = 0;
+        let h1Count = 0;
+        treePanel.innerHTML = '<ol class="tree">' + headings.map(({ level, text, start }) => {
+          const notes = [];
+          if (previous && level > previous + 1) notes.push("Skipped h" + previous + "→h" + level);
+          if (level === 1 && ++h1Count > 1) notes.push("Repeated h1 (#" + h1Count + ")");
+          previous = level;
+          return '<li style="--depth:' + (level - 1) + '"><div class="node h' + level + (notes.length ? " warn" : "") +
+            '"><span class="level">h' + level + '</span><span class="heading">' + escapeHtml(text || "(No text)") +
+            "</span>" + lineButton(lineAt(start)) + (notes.length ? '<span class="note">' + notes.join(", ") + "</span>" : "") +
+            "</div></li>";
+        }).join("") + "</ol>";
+      }
+
+      function run() {
+        resultExample.hidden = true;
+        liveResults.hidden = false;
+        checkedValue = editor.value;
+        const { issues, headings } = analyze(checkedValue, !articleScope.checked);
+        scopeNote.hidden = !articleScope.checked;
+        showStaleMessages(false);
+        bands.clear();
+        renderIssues(issues);
+        renderTree(headings);
+        paintEditor();
+      }
+
+      editor.addEventListener("scroll", syncScroll);
+      editor.addEventListener("input", inputChanged);
+      editor.addEventListener("compositionstart", () => $(".code-area").classList.add("composing"));
+      editor.addEventListener("compositionend", () => {
+        $(".code-area").classList.remove("composing");
+        paintEditor();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.isComposing && (event.ctrlKey || event.metaKey)) {
+          event.preventDefault();
+          run();
+        }
+      });
+
+      try {
+        if (localStorage.getItem("hoc:mode") === "article") articleScope.checked = true;
+      } catch {}
+
+      scopeOptions.addEventListener("change", (event) => {
+        try {
+          localStorage.setItem("hoc:mode", event.target.value);
+        } catch {}
+        if (checkedValue === editor.value) run();
+      });
+
+      $("#btn-validate").addEventListener("click", run);
+      function loadSample() {
+        editor.value = $("#sample-html").textContent.trim().replace(/^ {6}/gm, "");
+        editor.setSelectionRange(0, 0);
+        editor.scrollTop = editor.scrollLeft = 0;
+        inputChanged();
+        editor.focus();
+      }
+
+      $("#btn-sample").addEventListener("click", loadSample);
+      $("#btn-try-sample").addEventListener("click", () => {
+        loadSample();
+        run();
+      });
+      $("#btn-clear").addEventListener("click", () => {
+        editor.value = "";
+        reset();
+        editor.focus();
+      });
+
+      const tabs = [...document.querySelectorAll(".result-tabs [role='tab']")];
+
+      function selectTab(selectedTab) {
+        for (const tab of tabs) {
+          const selected = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+        }
+      }
+
+      for (const [index, tab] of tabs.entries()) {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const step = event.key === "ArrowLeft" ? -1 : 1;
+          const nextTab = tabs[(index + step + tabs.length) % tabs.length];
+          selectTab(nextTab);
+          nextTab.focus();
+        });
+      }
+
+      for (const panel of [issuePanel, treePanel]) {
+        panel.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-line]");
+          if (button) jumpToLine(Number(button.dataset.line));
+        });
+      }
+      reset();
+    </script>
+  </body>
+</html>

@@ -19,6 +19,9 @@
     <title>HTMLアウトラインチェッカー【無料】見出し階層・タグ構造の誤りを検証</title>
     <meta name="description" content="HTMLを貼り付けるだけで、見出し階層（アウトライン）の乱れ・不正なタグの入れ子・class重複・alt欠落・charset/title欠落などのHTML構造の誤りをブラウザ内で検証できる無料ツール。データは外部に送信されません。" />
     <link rel="canonical" href="https://codequest.work/generator/html-outline-checker/" />
+    <link rel="alternate" hreflang="ja" href="https://codequest.work/generator/html-outline-checker/" />
+    <link rel="alternate" hreflang="en" href="https://codequest.work/generator/html-outline-checker/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://codequest.work/generator/html-outline-checker/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://codequest.work/generator/html-outline-checker/" />
     <meta property="og:title" content="HTMLアウトラインチェッカー【無料】見出し階層・タグ構造の誤りを検証" />
@@ -85,8 +88,11 @@
       h2 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); }
       h3 { font-size: clamp(16px, 1.4vw, 19px); }
       .header-inner p { grid-column: 1; margin: 5px 0 0; }
-      .help { grid-column: 2; grid-row: 1 / span 2; color: inherit; text-underline-offset: 3px; }
+      .header-links { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+      .help { color: inherit; text-underline-offset: 3px; }
       .help:hover { text-decoration-thickness: 2px; }
+      .lang-switch { color: inherit; font-size: 1rem; text-underline-offset: 3px; }
+      .lang-switch:hover { text-decoration-thickness: 2px; }
       :focus-visible { outline: 2px solid #174cab; outline-offset: 2px; }
       header :focus-visible { outline-color: #fff; }
       .workspace { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -201,6 +207,13 @@
       .tree { padding: 10px 16px; }
       .tree li { margin-inline-start: calc(var(--depth) * clamp(6px, 1vw, 16px)); }
       .tree li:not(:first-child) { border-inline-start: 1px solid #9ba7bc; }
+      .live-results:not([hidden]) { display: contents; }
+      .result-example { padding: 10px 14px 14px; }
+      .example-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .example-body { color: #596779; background: #f8fafc; border: 1px solid var(--line); border-radius: 5px; }
+      .example-body .badge.err { color: #8f4350; background: #f9eded; }
+      .example-body h3 { margin: 0; padding: 8px 14px 0; }
+      .example-body .example-tree-title { border-top: 1px solid var(--line); }
       .node { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; padding: 7px; border-bottom: 1px solid var(--line); }
       .level { color: #334d76; background: #eef2f8; border: 1px solid #a9b8ce; border-radius: 4px; padding: 0 3px; font-family: ui-monospace, Menlo, monospace; }
       .heading { overflow-wrap: anywhere; }
@@ -224,7 +237,7 @@
       }
       @media (max-width: 768px) {
         .header-inner { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
-        .help { grid-column: 1; grid-row: auto; justify-self: start; }
+        .header-links { grid-column: 1; grid-row: auto; justify-content: flex-start; }
         .layout {
           display: flex;
           flex-direction: column;
@@ -355,7 +368,10 @@
         <div class="header-inner">
           <h1>HTMLアウトラインチェッカー</h1>
           <p>HTMLを貼り付けて、見出しの構造とタグの誤りを確かめます。貼ったコードは外に送りません。</p>
-          <a class="help" href="./howto.html">使い方・できること</a>
+          <nav class="header-links">
+            <a class="help" href="./howto.html">使い方・できること</a>
+            <a class="lang-switch" href="en/" hreflang="en" lang="en">English</a>
+          </nav>
         </div>
       </header>
       <main class="layout">
@@ -384,25 +400,53 @@
           </div>
         </section>
         <section class="panel results-panel" aria-label="結果">
-          <div class="result-bar">
-            <div class="summary" role="status">
-              <span class="badge err">エラー <strong id="error-count">0</strong></span>
-              <span class="badge warn">警告 <strong id="warning-count">0</strong></span>
+          <div class="result-scroll result-example" id="result-example">
+            <div class="example-header">
+              <h2>結果の見本</h2>
+              <button class="primary" id="btn-try-sample" type="button">見本を入れて確かめる</button>
+            </div>
+            <div class="example-body">
+              <h3>エラー 2件</h3>
+              <ol class="issues">
+                <li>
+                  <span class="badge err">エラー</span>
+                  <div class="issue-title">閉じタグ不足：&lt;div&gt;</div>
+                  <div>適切な位置に &lt;/div&gt; を追加してください。</div>
+                </li>
+                <li>
+                  <span class="badge err">エラー</span>
+                  <div class="issue-title">ul 直下に li 以外があります</div>
+                  <div>余計な要素を &lt;li&gt; 内へ移動。</div>
+                </li>
+              </ol>
+              <h3 class="example-tree-title">見出しの木</h3>
+              <ol class="tree">
+                <li style="--depth:0"><div class="node h1"><span class="level">h1</span><span class="heading">記事のタイトル</span></div></li>
+                <li style="--depth:1"><div class="node h2"><span class="level">h2</span><span class="heading">はじめに</span></div></li>
+              </ol>
             </div>
           </div>
-          <p class="scope-note" id="scope-note" hidden>記事の本文として確かめました（DOCTYPE・head などページ全体の項目は調べていません）。</p>
-          <div class="result-tabs" role="tablist" aria-label="結果の表示">
-            <button type="button" role="tab" id="issues-tab" aria-selected="true" aria-controls="issues-result">問題 <span id="issue-count">0</span></button>
-            <button type="button" role="tab" id="headings-tab" aria-selected="false" aria-controls="headings-result" tabindex="-1">見出し <span id="heading-count">0</span></button>
-          </div>
-          <div class="result-scroll" id="issues-result" role="tabpanel" tabindex="0" aria-labelledby="issues-tab">
-            <p class="message stale" role="status" hidden>入力が変わりました。もう一度確かめてください</p>
-            <div id="issues-panel"></div>
-          </div>
-          <div class="result-scroll" id="headings-result" role="tabpanel" tabindex="0" aria-labelledby="headings-tab" hidden>
-            <p class="message heading-guide">ページの見出し（h1〜h6）を上から順に並べています。字下げが深いほど下の階層です。</p>
-            <p class="message stale" role="status" hidden>入力が変わりました。もう一度確かめてください</p>
-            <div id="tree-panel"></div>
+          <div class="live-results" hidden>
+            <div class="result-bar">
+              <div class="summary" role="status">
+                <span class="badge err">エラー <strong id="error-count">0</strong></span>
+                <span class="badge warn">警告 <strong id="warning-count">0</strong></span>
+              </div>
+            </div>
+            <p class="scope-note" id="scope-note" hidden>記事の本文として確かめました（DOCTYPE・head などページ全体の項目は調べていません）。</p>
+            <div class="result-tabs" role="tablist" aria-label="結果の表示">
+              <button type="button" role="tab" id="issues-tab" aria-selected="true" aria-controls="issues-result">問題 <span id="issue-count">0</span></button>
+              <button type="button" role="tab" id="headings-tab" aria-selected="false" aria-controls="headings-result" tabindex="-1">見出し <span id="heading-count">0</span></button>
+            </div>
+            <div class="result-scroll" id="issues-result" role="tabpanel" tabindex="0" aria-labelledby="issues-tab">
+              <p class="message stale" role="status" hidden>入力が変わりました。もう一度確かめてください</p>
+              <div id="issues-panel"></div>
+            </div>
+            <div class="result-scroll" id="headings-result" role="tabpanel" tabindex="0" aria-labelledby="headings-tab" hidden>
+              <p class="message heading-guide">ページの見出し（h1〜h6）を上から順に並べています。字下げが深いほど下の階層です。</p>
+              <p class="message stale" role="status" hidden>入力が変わりました。もう一度確かめてください</p>
+              <div id="tree-panel"></div>
+            </div>
           </div>
         </section>
       </main>
@@ -690,7 +734,8 @@
       const treePanel = $("#tree-panel");
       const staleMessages = document.querySelectorAll(".stale");
       const mobileLayout = matchMedia("(max-width: 768px)");
-      const initialMessage = "HTMLを貼り付けて『確かめる』を押すと、ここに問題と見出しが出ます。";
+      const resultExample = $("#result-example");
+      const liveResults = $(".live-results");
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
       const bands = new Map();
       let checkedValue = null;
@@ -826,9 +871,11 @@
         bands.clear();
         showStaleMessages(false);
         updateCounts(0, 0);
-        showMessage(issuePanel, initialMessage);
+        resultExample.hidden = false;
+        liveResults.hidden = true;
+        issuePanel.replaceChildren();
         $("#heading-count").textContent = 0;
-        showMessage(treePanel, "確かめると、見出しの並びがここに出ます。");
+        treePanel.replaceChildren();
         paintEditor();
       }
 
@@ -907,6 +954,8 @@
       }
 
       function run() {
+        resultExample.hidden = true;
+        liveResults.hidden = false;
         checkedValue = editor.value;
         const { issues, headings } = analyze(checkedValue, !articleScope.checked);
         scopeNote.hidden = !articleScope.checked;
@@ -943,12 +992,18 @@
       });
 
       $("#btn-validate").addEventListener("click", run);
-      $("#btn-sample").addEventListener("click", () => {
+      function loadSample() {
         editor.value = $("#sample-html").textContent.trim().replace(/^ {6}/gm, "");
         editor.setSelectionRange(0, 0);
         editor.scrollTop = editor.scrollLeft = 0;
         inputChanged();
         editor.focus();
+      }
+
+      $("#btn-sample").addEventListener("click", loadSample);
+      $("#btn-try-sample").addEventListener("click", () => {
+        loadSample();
+        run();
       });
       $("#btn-clear").addEventListener("click", () => {
         editor.value = "";

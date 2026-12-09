@@ -19,6 +19,9 @@
     <title>使い方・できること｜HTMLアウトラインチェッカー</title>
     <meta name="description" content="HTMLアウトラインチェッカーの使い方、見出し階層やタグ構造の確認方法、検出できるエラーと警告を紹介します。" />
     <link rel="canonical" href="https://codequest.work/generator/html-outline-checker/howto.html" />
+    <link rel="alternate" hreflang="ja" href="https://codequest.work/generator/html-outline-checker/howto.html" />
+    <link rel="alternate" hreflang="en" href="https://codequest.work/generator/html-outline-checker/en/howto.html" />
+    <link rel="alternate" hreflang="x-default" href="https://codequest.work/generator/html-outline-checker/howto.html" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="CodeQuest.work" />
@@ -123,6 +126,8 @@
       h2 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); }
       h3 { font-size: clamp(16px, 1.4vw, 19px); }
       .header-inner p { grid-column: 1; margin: 5px 0 0; }
+      .lang-switch { grid-column: 2; grid-row: 1 / span 2; justify-self: start; color: inherit; font-size: 1rem; text-underline-offset: 3px; }
+      .lang-switch:hover { text-decoration-thickness: 2px; }
       :focus-visible { outline: 2px solid #174cab; outline-offset: 2px; }
       header :focus-visible { outline-color: #fff; }
       .usage-page { background: #fff; }
@@ -137,6 +142,7 @@
       .open-tool { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
       .open-tool:hover { background: #151823; border-color: #151823; }
       @media (max-width: 768px) {
+        .lang-switch { grid-column: 1; grid-row: auto; margin-top: 4px; }
         .header-inner { grid-template-columns: minmax(0, 1fr); }
       }
       footer {
@@ -187,6 +193,7 @@
       <div class="header-inner">
         <h1>使い方・できること</h1>
         <p>HTMLアウトラインチェッカー</p>
+        <a class="lang-switch" href="en/howto.html" hreflang="en" lang="en">English</a>
       </div>
     </header>
     <main class="usage-page">
