@@ -233,8 +233,7 @@ function init() {
   exportMenu.addEventListener("mouseleave", closeExportDrawer);
   exportTrigger.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (exportDrawer.hidden) openExportDrawer();
-    else closeExportDrawer();
+    openExportDrawer();
   });
   document.addEventListener("click", (e) => {
     if (!exportDrawer.hidden && !e.target.closest("#export-menu")) closeExportDrawer();
