@@ -704,12 +704,33 @@ footer a:hover {
 }
 
 @media (max-width: 768px) {
+  .app-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 4px;
+    padding-inline: 16px;
+  }
+  .app-kicker {
+    justify-self: start;
+  }
   .app-head h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
     font-size: 1.4rem;
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .head-right {
+    grid-column: 2;
+    grid-row: 1;
   }
   .toolbar {
     gap: 4px;
     padding: 8px 10px;
+  }
+  .toolbar .tool-group {
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .tool {
     width: 38px;
@@ -755,6 +776,18 @@ footer a:hover {
   }
   .footer-links {
     justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .toolbar .tool-group {
+    column-gap: 2px;
+  }
+  .toolbar .tool-group .tool:not(.tpl-btn):not(.zoom-label) {
+    width: 35px;
+  }
+  .toolbar .tool-sep {
+    display: none;
   }
 }
 
