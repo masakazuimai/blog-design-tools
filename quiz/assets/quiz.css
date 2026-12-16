@@ -429,6 +429,7 @@ main { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
     border-top: 1px solid var(--line);
   }
   .play.is-answered { padding-bottom: calc(81px + 24px + env(safe-area-inset-bottom)); }
+  body:has(.play.is-answered:not([hidden])) .cq-ad { display: none !important; }
   .hero { grid-template-columns: 1fr; }
   .plate { aspect-ratio: 2 / 1; width: 168px; }
   .plate span { writing-mode: horizontal-tb; font-size: 28px; letter-spacing: 0.06em; }
