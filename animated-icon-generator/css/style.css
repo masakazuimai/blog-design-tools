@@ -518,75 +518,6 @@ footer a:hover {
   color: var(--accent);
 }
 
-
-.footer-ad {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  z-index: 90;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 0;
-  width: 320px;
-  overflow: hidden;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-.footer-ad.is-closed {
-  display: none;
-}
-
-.ad-widget__head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.ad-widget__label {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-
-.ad-widget__close {
-  appearance: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border: none;
-  border-radius: 50%;
-  background: #f1f5f9;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.ad-widget__close:hover {
-  background: var(--border);
-  color: var(--text);
-}
-
-.footer-ad ins.adsbygoogle {
-  display: block;
-  width: 320px;
-  height: 100px;
-}
-
-
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
@@ -609,24 +540,4 @@ footer a:hover {
     justify-content: center;
   }
 
-  .footer-ad {
-    position: static;
-    align-self: center;
-    margin: 24px auto 0;
-    gap: 0;
-    padding: 0;
-    background: none;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    z-index: auto;
-  }
-
-  .footer-ad.is-closed {
-    display: flex;
-  }
-
-  .ad-widget__head {
-    display: none;
-  }
 }
