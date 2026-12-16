@@ -1,5 +1,5 @@
 
-import { t } from './i18n.js?v=20261202a'
+import { t } from './i18n.js?v=20261216b'
 
 export function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`

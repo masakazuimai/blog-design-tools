@@ -1,6 +1,6 @@
 
-import { isLineArt, traceLineArt } from './svg-trace.js?v=20261202a'
-import { t } from './i18n.js?v=20261202a'
+import { isLineArt, traceLineArt } from './svg-trace.js?v=20261216b'
+import { t } from './i18n.js?v=20261216b'
 
 const CDN_MODULES = {
   jpeg: 'https://esm.sh/@jsquash/jpeg@1',

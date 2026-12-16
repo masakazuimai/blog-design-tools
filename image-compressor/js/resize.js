@@ -1,5 +1,5 @@
 
-import { t } from './i18n.js?v=20261202a'
+import { t } from './i18n.js?v=20261216b'
 
 export const TEMPLATES = [
   {
@@ -16,7 +16,7 @@ export const TEMPLATES = [
       { id: 'x-header', label: t.tplXHeader, w: 1500, h: 500 },
       { id: 'ig-post', label: t.tplIgPost, w: 1080, h: 1080 },
       { id: 'ig-story', label: t.tplIgStory, w: 1080, h: 1920 },
-      { id: 'yt-thumb', label: t.tplYtThumb, w: 1280, h: 720 },
+      { id: 'yt-thumb', label: t.tplYtThumb, w: 3840, h: 2160 },
     ],
   },
   {

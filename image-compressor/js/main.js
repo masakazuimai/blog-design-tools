@@ -1,11 +1,11 @@
 
-import { TEMPLATES, findTemplate, computeRenderPlan } from './resize.js?v=20261202a'
-import { detectFormat, decodeToBitmap, renderImageData, encodeImage, EXT_MAP } from './codecs.js?v=20261202a'
-import { renderResults, renderSummary } from './ui.js?v=20261202a'
-import { downloadBlob, downloadZip } from './download.js?v=20261202a'
-import { openCropEditor, openRegionEditor } from './crop-editor.js?v=20261202a'
-import { removeBackground } from './bg-remove.js?v=20261202a'
-import { t } from './i18n.js?v=20261202a'
+import { TEMPLATES, findTemplate, computeRenderPlan } from './resize.js?v=20261216b'
+import { detectFormat, decodeToBitmap, renderImageData, encodeImage, EXT_MAP } from './codecs.js?v=20261216b'
+import { renderResults, renderSummary } from './ui.js?v=20261216b'
+import { downloadBlob, downloadZip } from './download.js?v=20261216b'
+import { openCropEditor, openRegionEditor } from './crop-editor.js?v=20261216b'
+import { removeBackground } from './bg-remove.js?v=20261216b'
+import { t } from './i18n.js?v=20261216b'
 
 const dom = {
   dropZone: document.getElementById('drop-zone'),
