@@ -1,4 +1,4 @@
-import { layoutPanel, menuLink } from "./shared.js?v=20261216c";
+import { layoutPanel, menuLink } from "./shared.js?v=20261216d";
 
 const titles = ["制作実績", "写真集", "会社概要", "お問い合わせ"];
 const grid = "&nav .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }";

@@ -1,4 +1,4 @@
-import { layoutPanel, menuLink } from "./shared.js?v=20261216c";
+import { layoutPanel, menuLink } from "./shared.js?v=20261216d";
 
 const works = menuLink("制作実績") + menuLink("写真集");
 const about = menuLink("会社概要") + menuLink("採用情報");

@@ -1,4 +1,4 @@
-import { layoutPanel, menuLink } from "./shared.js?v=20261216c";
+import { layoutPanel, menuLink } from "./shared.js?v=20261216d";
 
 const links = ["Home", "About", "Works"].map((title) => menuLink(title)).join("");
 const rows = "&nav a { display: block; padding: 5px 0; border-bottom: 1px solid #c7d2fe; font-weight: 700; }";

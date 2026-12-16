@@ -1,8 +1,8 @@
 "use strict";
 
-import { t, lang, TEXT_EN } from "./i18n.js?v=20261216c";
-import { ICON_EFFECTS, ICON_CATEGORIES } from "./icons/index.js?v=20261216c";
-import { PANEL_EFFECTS, PANEL_CATEGORIES } from "./panels/index.js?v=20261216c";
+import { t, lang, TEXT_EN } from "./i18n.js?v=20261216d";
+import { ICON_EFFECTS, ICON_CATEGORIES } from "./icons/index.js?v=20261216d";
+import { PANEL_EFFECTS, PANEL_CATEGORIES } from "./panels/index.js?v=20261216d";
 
 const DEFAULT_ACCENT = "#6366f1";
 const DEFAULT_SUB = "#ec4899";

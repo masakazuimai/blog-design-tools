@@ -1,4 +1,4 @@
-import { layoutPanel, menuLink } from "./shared.js?v=20261216c";
+import { layoutPanel, menuLink } from "./shared.js?v=20261216d";
 
 const links = ["Home", "About", "Works"].map((title) => menuLink(title)).join("");
 const ctaPanel = (key, ja, en, extra, styles = []) =>
