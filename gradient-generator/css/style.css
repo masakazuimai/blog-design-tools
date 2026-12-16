@@ -247,6 +247,10 @@ main {
   margin: 0 auto;
   padding: 0 32px;
 }
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
 .count-row {
   display: flex;
   align-items: baseline;
