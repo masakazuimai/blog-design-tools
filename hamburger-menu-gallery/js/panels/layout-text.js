@@ -1,4 +1,4 @@
-import { layoutPanel, menuLink } from "./shared.js?v=20261201a";
+import { layoutPanel, menuLink } from "./shared.js?v=20261216c";
 
 const links = ["Home", "About", "Works"];
 const largeLinks = "&nav > a { display: block; width: fit-content; font-size: clamp(24px, 7vw, 38px); line-height: 1.15; font-weight: 800; margin-bottom: 8px; }";

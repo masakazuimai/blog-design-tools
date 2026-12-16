@@ -2,7 +2,7 @@
 const dict = {
   ja: {
     modeLabels: { icon: "メニューボタン", panel: "メニューパネル" },
-    modeCounts: { icon: "60種", panel: "60種" },
+    modeCounts: { icon: "60種", panel: "62種" },
     catLabels: {
       all: "すべて",
       basic: "定番",
@@ -15,6 +15,7 @@ const dict = {
       fullscreen: "フルスクリーン",
       items: "項目の出方",
       dropdown: "ドロップダウン",
+      round: "円形",
       special: "応用",
       bigtext: "大きな文字",
       submenu: "下の階層",
@@ -32,7 +33,7 @@ const dict = {
   },
   en: {
     modeLabels: { icon: "Menu Button", panel: "Menu Panel" },
-    modeCounts: { icon: "60", panel: "60" },
+    modeCounts: { icon: "60", panel: "62" },
     catLabels: {
       all: "All",
       basic: "Classic",
@@ -45,6 +46,7 @@ const dict = {
       fullscreen: "Fullscreen",
       items: "Item reveal",
       dropdown: "Dropdown",
+      round: "Circular",
       special: "Advanced",
       bigtext: "Big links",
       submenu: "Submenus",
@@ -63,6 +65,12 @@ const dict = {
 };
 
 export const TEXT_EN = {
+  "/* 開くときだけ順に動かし、フォーカスはすぐに受け付ける */":
+    "/* Stagger only on opening and allow focus immediately */",
+  "/* ボタンの中心を扇の要にする */": "/* Anchor the fan at the button center */",
+  "/* 高さが足りないときは円を縮め、ラベルは読み上げ用に残す */":
+    "/* In short containers, shrink the circle and keep labels available to screen readers */",
+  "// Esc で閉じ、Tab でメニュー内を循環する": "// Escape closes the menu and Tab cycles through its controls",
   "// メニューを開いている間は背景のスクロールを止める": "// Prevent background scrolling while the menu is open",
   "最近のプロジェクトを見る": "See recent projects",
   "新作コレクション公開中": "New collection now available",

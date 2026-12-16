@@ -19,12 +19,12 @@
           {
             "@type": "Question",
             "name": "How do I use the copied code?",
-            "acceptedAnswer": { "@type": "Answer", "text": "You get a set of three things: CSS wrapped in a <style> tag, the HTML, and JavaScript that handles the toggle. Paste it as-is first to confirm the animation, then move the <style> contents into your CSS file and the <script> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header." }
+            "acceptedAnswer": { "@type": "Answer", "text": "You get a set of three things: CSS wrapped in a <style> tag, the HTML, and JavaScript for menu interactions. Paste it as-is first to confirm the animation, then move the <style> contents into your CSS file and the <script> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header." }
           },
           {
             "@type": "Question",
             "name": "Is JavaScript required?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A short toggle flips aria-expanded between true and false. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real button element instead." }
+            "acceptedAnswer": { "@type": "Answer", "text": "JavaScript toggles aria-expanded. Some menus also handle keyboard navigation. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real button element instead." }
           },
           {
             "@type": "Question",
@@ -74,7 +74,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css?v=20261216a" />
+    <link rel="stylesheet" href="../css/style.css?v=20261216c" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871781946658288" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -95,9 +95,9 @@
     <div class="howto-body">
       <h2>🖱️ Getting started</h2>
       <ol>
-        <li>Use the tabs at the top to switch between <strong>Menu Button (60)</strong> and <strong>Menu Panel (60)</strong></li>
+        <li>Use the tabs at the top to switch between <strong>Menu Button (60)</strong> and <strong>Menu Panel (62)</strong></li>
         <li><strong>Click the menu button inside a card</strong> to play the animation. Click again to close it</li>
-        <li>Narrow things down with the <strong>category chips</strong> — classic, spin, slide, arrows &amp; signs, frame &amp; fill, advanced for Menu Button; drawer, fullscreen, item reveal, dropdown, advanced, big links, submenus, grid &amp; photos, contact CTA, search &amp; login, sheets &amp; more for Menu Panel</li>
+        <li>Narrow things down with the <strong>category chips</strong> — classic, spin, slide, arrows &amp; signs, frame &amp; fill, advanced for Menu Button; drawer, fullscreen, item reveal, dropdown, circular, advanced, big links, submenus, grid &amp; photos, contact CTA, search &amp; login, sheets &amp; more for Menu Panel</li>
         <li>When you find one you like, hit <strong>HTML+CSS+JS</strong> to copy it. Clicking a card shows the full code in the sidebar</li>
         <li>Change the <strong>accent and secondary colors</strong> in the sidebar — the preview and the copied code both update, and your choice is saved</li>
         <li>Left too many cards open? Use <strong>Close every open menu</strong> to reset them all at once</li>
@@ -126,9 +126,9 @@
       <h2>❓ FAQ</h2>
       <dl class="faq">
         <dt>Q. How do I use the copied code?</dt>
-        <dd>A. You get a set of three things: CSS wrapped in a <code>&lt;style&gt;</code> tag, the HTML, and JavaScript that handles the toggle. Paste it as-is first to confirm the animation, then move the <code>&lt;style&gt;</code> contents into your CSS file and the <code>&lt;script&gt;</code> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header.</dd>
+        <dd>A. You get a set of three things: CSS wrapped in a <code>&lt;style&gt;</code> tag, the HTML, and JavaScript for menu interactions. Paste it as-is first to confirm the animation, then move the <code>&lt;style&gt;</code> contents into your CSS file and the <code>&lt;script&gt;</code> contents into your JS file. On the HTML side, apply the same class names to the button and nav already in your header.</dd>
         <dt>Q. Is JavaScript required?</dt>
-        <dd>A. A short toggle flips <code>aria-expanded</code> between true and false. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real <code>button</code> element instead.</dd>
+        <dd>A. JavaScript toggles <code>aria-expanded</code>. Some menus also handle keyboard navigation. Every visual movement is pure CSS and no external library is loaded. A checkbox hack would remove the JavaScript entirely, but screen readers would no longer announce it as a button, so every effect here uses a real <code>button</code> element instead.</dd>
         <dt>Q. Why use aria-expanded instead of toggling a class?</dt>
         <dd>A. <code>aria-expanded</code> is the attribute that tells screen readers whether the menu is open. Using it as the CSS selector too means the state lives in exactly one place, so what assistive technology announces can never drift from what is on screen. There is no need for a separate <code>is-open</code> class.</dd>
         <dt>Q. Can I match the colors to my own site?</dt>

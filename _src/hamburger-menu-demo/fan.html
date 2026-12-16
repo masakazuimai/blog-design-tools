@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>右下から扇形に開くメニュー</title>
+<style>
+body { margin: 0; min-height: 100vh; min-height: 100dvh; background: #f5f3ef; color: #2b2b33; font: 16px/1.8 system-ui, sans-serif; }
+.demo-head { padding: 22px 22px 0; font-weight: 800; letter-spacing: .14em; }
+.demo-hero { padding: clamp(48px, 10vw, 120px) 22px; max-width: 880px; margin: 0 auto; }
+.demo-hero h1 { font-size: clamp(32px, 6vw, 64px); line-height: 1.25; margin: 0 0 18px; }
+.demo-hero p { margin: 0 0 32px; color: #5b5b66; }
+.demo-photo { aspect-ratio: 4 / 3; border-radius: 20px; background: linear-gradient(135deg, #cdd5e4, #e8ddd2); }
+</style>
+</head>
+<body>
+<div class="demo-head">SAMPLE</div>
+<div class="demo-hero">
+  <h1>小さなお店の<br>ホームページ</h1>
+  <p>ハンバーガーメニューを開いて、動きを試すための見本ページです。</p>
+  <div class="demo-photo"></div>
+</div>
+
+<style>
+.hbp-fan__btn {
+  position: fixed; z-index: 30; right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom)); width: 56px; height: 56px;
+  padding: 0; border: none; border-radius: 50%; background: #1e1b4b; cursor: pointer;
+}
+.hbp-fan__btn span {
+  position: absolute; left: calc(50% - 13px); top: 50%; margin-top: -1.5px;
+  width: 26px; height: 3px; border-radius: 2px; background: #fff;
+  transition: transform .3s, opacity .3s;
+}
+.hbp-fan__btn span:first-child { transform: translateY(-8px); }
+.hbp-fan__btn span:last-child { transform: translateY(8px); }
+.hbp-fan__btn[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+.hbp-fan__btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hbp-fan__btn[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+/* ボタンの中心を扇の要にする */
+.hbp-fan__nav {
+  position: fixed; z-index: 20; right: calc(44px + env(safe-area-inset-right));
+  bottom: calc(44px + env(safe-area-inset-bottom)); width: 0; height: 0;
+}
+.hbp-fan__nav a {
+  position: absolute; top: -36px; left: -36px; width: 72px; height: 72px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 50%; background: #6366f1; color: #fff;
+  font: 600 16px/1.2 system-ui, sans-serif; letter-spacing: -.04em;
+}
+.hbp-fan__nav svg { width: 22px; height: 22px; }
+.hbp-fan__nav a {
+  text-decoration: none; opacity: 0; transform: translate(0, 0) scale(.3);
+  /* 閉じている間はタブ順とアクセシビリティツリーから外す（見えなくしただけではタブで到達できてしまう） */
+  visibility: hidden; transition: transform .3s, opacity .3s, visibility 0s .3s;
+}
+/* 開くときだけ順に動かし、フォーカスはすぐに受け付ける */
+.hbp-fan__nav a:nth-child(1) { --x: -140px; --y: 0px; --delay: 0ms; }
+.hbp-fan__nav a:nth-child(2) { --x: -121px; --y: -70px; --delay: 50ms; }
+.hbp-fan__nav a:nth-child(3) { --x: -70px; --y: -121px; --delay: 100ms; }
+.hbp-fan__nav a:nth-child(4) { --x: 0px; --y: -140px; --delay: 150ms; }
+.hbp-fan__btn[aria-expanded="true"] ~ .hbp-fan__nav a {
+  visibility: visible; opacity: 1; transform: translate(var(--x), var(--y)) scale(1);
+  transition: transform .45s cubic-bezier(.34, 1.3, .64, 1) var(--delay),
+              opacity .45s ease var(--delay), visibility 0s;
+}
+.hbp-fan__btn:focus-visible, .hbp-fan__nav a:focus-visible { outline: 3px solid #17104f; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .hbp-fan * { transition: none !important; transition-delay: 0s !important; animation: none !important; }
+}
+</style>
+
+<div class="hbp-fan">
+  <button type="button" class="hbp-fan__btn" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="hbp-fan__nav">
+    <a href="#"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg><span>Home</span></a>
+    <a href="#"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg><span>About</span></a>
+    <a href="#"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg><span>Works</span></a>
+    <a href="#"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2ZM2 6l10 8L22 6"/></svg><span>Contact</span></a>
+  </nav>
+</div>
+
+<script>
+  document.querySelectorAll(".hbp-fan").forEach((menu) => {
+    const btn = menu.querySelector("button");
+    const links = menu.querySelectorAll("a");
+    const items = [btn, ...links];
+    const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open);
+    }
+
+    btn.addEventListener("click", () => setOpen(!isOpen()));
+    links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("pointerdown", (event) => {
+      if (isOpen() && !menu.contains(event.target)) setOpen(false);
+    });
+
+    // Esc で閉じ、Tab でメニュー内を循環する
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen()) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        btn.focus();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        const i = items.indexOf(document.activeElement);
+        const next = i < 0 ? (event.shiftKey ? -1 : 0) : i + (event.shiftKey ? -1 : 1);
+        items[(next + items.length) % items.length].focus();
+      }
+    });
+  });
+</script>
+</body>
+</html>

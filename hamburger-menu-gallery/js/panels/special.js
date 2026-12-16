@@ -1,11 +1,11 @@
 
-import { panelHtml, btnCss, A11Y_HIDE_NOTE } from "./shared.js?v=20261201a";
+import { panelHtml, btnCss, A11Y_HIDE_NOTE } from "./shared.js?v=20261216c";
 
 export const SPECIAL_PANELS = [
   {
     key: "hbp-radial",
     mode: "panel",
-    cat: "special",
+    cat: "round",
     label: { ja: "円形に飛び出す放射メニュー", en: "Radial menu fans out" },
     html: panelHtml("hbp-radial"),
     css: [

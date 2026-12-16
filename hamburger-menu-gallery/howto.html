@@ -19,12 +19,12 @@
           {
             "@type": "Question",
             "name": "コピーしたコードはどう使えばいいですか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "コピーされるのは <style> タグ入りのCSS・HTML・開閉用の短いJavaScriptのセットです。まずそのまま貼り付けて動きを確認し、その後 <style> の中身をCSSファイルへ、<script> の中身をJSファイルへ移すのがおすすめです。HTML側は既存のヘッダーにあるボタンとナビへ class を付け替えてください。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "コピーされるのは <style> タグ入りのCSS・HTML・メニュー操作用のJavaScriptのセットです。まずそのまま貼り付けて動きを確認し、その後 <style> の中身をCSSファイルへ、<script> の中身をJSファイルへ移すのがおすすめです。HTML側は既存のヘッダーにあるボタンとナビへ class を付け替えてください。" }
           },
           {
             "@type": "Question",
             "name": "JavaScriptは必要ですか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "aria-expanded を true / false で切り替える短いコードが必要です。見た目の動きはすべてCSSで、外部ライブラリの読み込みはありません。チェックボックスを使えばJavaScriptなしでも作れますが、スクリーンリーダーにボタンとして認識されないため、本ツールでは button 要素を使う実装で統一しています。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "aria-expanded を true / false で切り替えます。一部のメニューではキー操作も制御します。見た目の動きはすべてCSSで、外部ライブラリの読み込みはありません。チェックボックスを使えばJavaScriptなしでも作れますが、スクリーンリーダーにボタンとして認識されないため、本ツールでは button 要素を使う実装で統一しています。" }
           },
           {
             "@type": "Question",
@@ -74,7 +74,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css?v=20261216a" />
+    <link rel="stylesheet" href="css/style.css?v=20261216c" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871781946658288" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -95,9 +95,9 @@
     <div class="howto-body">
       <h2>🖱️ 基本の使い方</h2>
       <ol>
-        <li>上部のタブで<strong>「メニューボタン」（60種）</strong>と<strong>「メニューパネル」（60種）</strong>を切り替えます</li>
+        <li>上部のタブで<strong>「メニューボタン」（60種）</strong>と<strong>「メニューパネル」（62種）</strong>を切り替えます</li>
         <li>カードの中の<strong>ハンバーガーボタンをクリック</strong>すると、その場で開閉の動きが再生されます。もう一度クリックで閉じます</li>
-        <li><strong>カテゴリチップ</strong>で絞り込めます（メニューボタン＝定番・回転・スライド・矢印・記号・枠・背景・応用／メニューパネル＝ドロワー・フルスクリーン・項目の出方・ドロップダウン・応用・大きな文字・下の階層・2列・写真・お問い合わせ・検索・ログイン・シート・その他）</li>
+        <li><strong>カテゴリチップ</strong>で絞り込めます（メニューボタン＝定番・回転・スライド・矢印・記号・枠・背景・応用／メニューパネル＝ドロワー・フルスクリーン・項目の出方・ドロップダウン・円形・応用・大きな文字・下の階層・2列・写真・お問い合わせ・検索・ログイン・シート・その他）</li>
         <li>気に入ったら <strong>HTML+CSS+JS ボタン</strong>でコードをコピー。カードをクリックするとサイドバーでコード全文を確認できます</li>
         <li>サイドバーの<strong>色の設定</strong>でアクセント色・サブ色を変更すると、プレビューとコピーコードの両方に反映されます（色は自動保存されます）</li>
         <li>カードを開いたままにしすぎたら<strong>「開いているメニューを全部閉じる」</strong>で一括リセットできます</li>
@@ -126,9 +126,9 @@
       <h2>❓ よくある質問</h2>
       <dl class="faq">
         <dt>Q. コピーしたコードはどう使えばいいですか？</dt>
-        <dd>A. コピーされるのは <code>&lt;style&gt;</code> タグ入りのCSS・HTML・開閉用の短いJavaScriptのセットです。まずそのまま貼り付けて動きを確認し、その後 <code>&lt;style&gt;</code> の中身をCSSファイルへ、<code>&lt;script&gt;</code> の中身をJSファイルへ移すのがおすすめです。HTML側は既存のヘッダーにあるボタンとナビへ class を付け替えてください。</dd>
+        <dd>A. コピーされるのは <code>&lt;style&gt;</code> タグ入りのCSS・HTML・メニュー操作用のJavaScriptのセットです。まずそのまま貼り付けて動きを確認し、その後 <code>&lt;style&gt;</code> の中身をCSSファイルへ、<code>&lt;script&gt;</code> の中身をJSファイルへ移すのがおすすめです。HTML側は既存のヘッダーにあるボタンとナビへ class を付け替えてください。</dd>
         <dt>Q. JavaScriptは必要ですか？</dt>
-        <dd>A. <code>aria-expanded</code> を true / false で切り替える短いコードが必要です。見た目の動きはすべてCSSで、外部ライブラリの読み込みはありません。チェックボックスを使えばJavaScriptなしでも作れますが、スクリーンリーダーにボタンとして認識されないため、本ツールでは <code>button</code> 要素を使う実装で統一しています。</dd>
+        <dd>A. <code>aria-expanded</code> を true / false で切り替えます。一部のメニューではキー操作も制御します。見た目の動きはすべてCSSで、外部ライブラリの読み込みはありません。チェックボックスを使えばJavaScriptなしでも作れますが、スクリーンリーダーにボタンとして認識されないため、本ツールでは <code>button</code> 要素を使う実装で統一しています。</dd>
         <dt>Q. なぜ class の付け外しではなく aria-expanded を使うのですか？</dt>
         <dd>A. <code>aria-expanded</code> はメニューが開いているかどうかをスクリーンリーダーへ伝えるための属性です。これをCSSのセレクタとしても使うことで、状態の管理場所が1つになり、支援技術への通知と見た目の切り替えがずれません。<code>is-open</code> のようなクラスを別に持つ必要がなくなります。</dd>
         <dt>Q. 色を自分のサイトに合わせられますか？</dt>

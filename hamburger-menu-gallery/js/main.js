@@ -1,8 +1,8 @@
 "use strict";
 
-import { t, lang, TEXT_EN } from "./i18n.js?v=20261201a";
-import { ICON_EFFECTS, ICON_CATEGORIES } from "./icons/index.js?v=20261201a";
-import { PANEL_EFFECTS, PANEL_CATEGORIES } from "./panels/index.js?v=20261201a";
+import { t, lang, TEXT_EN } from "./i18n.js?v=20261216c";
+import { ICON_EFFECTS, ICON_CATEGORIES } from "./icons/index.js?v=20261216c";
+import { PANEL_EFFECTS, PANEL_CATEGORIES } from "./panels/index.js?v=20261216c";
 
 const DEFAULT_ACCENT = "#6366f1";
 const DEFAULT_SUB = "#ec4899";
@@ -123,10 +123,49 @@ function formatHtml(html) {
     .replace(/<\/div>$/, "\n</div>");
 }
 
+function keyboardScript(effect) {
+  const lock = effect.lockScroll ? `
+      if (open) previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = open ? "hidden" : previousOverflow;` : "";
+  const outside = effect.keyboard.outside ? `
+    document.addEventListener("pointerdown", (event) => {
+      if (isOpen() && !menu.contains(event.target)) setOpen(false);
+    });` : "";
+  return localize(`<script>
+  document.querySelectorAll(".${effect.key}").forEach((menu) => {
+    const btn = menu.querySelector("button");
+    const links = menu.querySelectorAll("a");
+    const items = [btn, ...links];
+    const isOpen = () => btn.getAttribute("aria-expanded") === "true";${effect.lockScroll ? "\n    let previousOverflow;" : ""}
+
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open);${lock}
+    }
+
+    btn.addEventListener("click", () => setOpen(!isOpen()));
+    links.forEach((link) => link.addEventListener("click", () => setOpen(false)));${outside}
+
+    // Esc で閉じ、Tab でメニュー内を循環する
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen()) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        btn.focus();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        const i = items.indexOf(document.activeElement);
+        const next = i < 0 ? (event.shiftKey ? -1 : 0) : i + (event.shiftKey ? -1 : 1);
+        items[(next + items.length) % items.length].focus();
+      }
+    });
+  });
+</script>`);
+}
+
 function buildCode(effect) {
   const selector = buttonSelector(effect);
   const style = "<style>\n" + localize(applyColors(effect.css.join("\n"))) + "\n</style>";
-  const script =
+  const script = effect.keyboard ? keyboardScript(effect) :
     "<script>\n" +
     "  " +
     localize("// 開閉のトグル（aria-expanded を true / false で切り替えるだけ）") +
@@ -244,6 +283,35 @@ function panelViewport(effect) {
   );
 }
 
+const keyboardPanels = PANEL_EFFECTS.filter((effect) => effect.keyboard);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" && event.key !== "Tab") return;
+  for (const effect of keyboardPanels) {
+    const btn = els.grid.querySelector(buttonSelector(effect) + '[aria-expanded="true"]');
+    if (!btn) continue;
+    const menu = btn.parentElement;
+    if (event.key === "Escape") {
+      btn.setAttribute("aria-expanded", "false");
+      btn.focus();
+    } else if (menu.contains(document.activeElement)) {
+      event.preventDefault();
+      const items = [btn, ...menu.querySelectorAll("a")];
+      const next = items.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1);
+      items[(next + items.length) % items.length].focus();
+      return;
+    }
+  }
+});
+
+document.addEventListener("pointerdown", (event) => {
+  for (const effect of keyboardPanels) {
+    if (!effect.keyboard.outside) continue;
+    const btn = els.grid.querySelector(buttonSelector(effect) + '[aria-expanded="true"]');
+    if (btn && !btn.parentElement.contains(event.target)) btn.setAttribute("aria-expanded", "false");
+  }
+});
+
 function renderGrid() {
   const list = MODES[mode].list;
   const shown = activeCat === "all" ? list : list.filter((e) => e.cat === activeCat);
@@ -264,6 +332,7 @@ function renderGrid() {
     stage.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (link) event.preventDefault();
+      if (link && effect.keyboard) stage.querySelector(buttonSelector(effect)).setAttribute("aria-expanded", "false");
       const btn = event.target.closest("button[aria-expanded]");
       if (btn) toggleButton(btn);
       selectEffect(effect, card);

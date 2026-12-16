@@ -1,5 +1,5 @@
 
-import { panelHtml, btnCss, linkCss, NAV_LINKS } from "./shared.js?v=20261201a";
+import { panelHtml, btnCss, linkCss, NAV_LINKS } from "./shared.js?v=20261216c";
 
 function fullBase(ns) {
   return [

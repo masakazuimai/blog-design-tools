@@ -1,5 +1,5 @@
 
-import { panelHtml, btnCss, linkCss, A11Y_HIDE_NOTE } from "./shared.js?v=20261201a";
+import { panelHtml, btnCss, linkCss, A11Y_HIDE_NOTE } from "./shared.js?v=20261216c";
 
 export const DRAWER_PANELS = [
   {

@@ -1,4 +1,4 @@
-import { layoutPanel, menuLink } from "./shared.js?v=20261201a";
+import { layoutPanel, menuLink } from "./shared.js?v=20261216c";
 
 const links = ["Home", "About", "Works"].map((title) => menuLink(title)).join("");
 const searchPanel = (key, ja, en, content, styles) =>
