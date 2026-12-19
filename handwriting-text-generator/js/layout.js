@@ -1,3 +1,5 @@
+import { isZh } from "./i18n.js?v=20261219b";
+
 
 export function mulberry32(a) {
   return function () {
@@ -125,6 +127,10 @@ export function buildLayout(font, o, paper, pen) {
         const fl = flowAt(f, cy - o.pad);
         const cx = colCx + fl.off;
         const p = glyph.getPath(cx - adv / 2, cy + o.size * 0.35, o.size);
+        if (isZh && "，。、．".indexOf(ch) >= 0) {
+          const bb = p.getBoundingBox();
+          transformPath(p, 0, 0, 0, 1, cx + o.size * 0.22 - (bb.x1 + bb.x2) / 2, cy - o.size * 0.22 - (bb.y1 + bb.y2) / 2);
+        }
         transformPath(p, cx, cy,
           fl.ang + (rnd() - 0.5) * 2 * o.jitA,
           1 + (rnd() - 0.5) * 2 * o.jitS,

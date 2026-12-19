@@ -11,10 +11,17 @@ body{
 header{padding:20px clamp(16px,4vw,32px); border-bottom:1px solid var(--line); background:var(--panel); position:relative}
 .lang-switch{
   position:absolute; top:20px; right:clamp(16px,4vw,32px);
-  font-size:16px; color:var(--sub); text-decoration:none;
-  border:1px solid var(--line); border-radius:999px; padding:4px 14px; background:#fff;
+  display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px;
 }
-.lang-switch:hover{color:var(--accent); border-color:var(--accent)}
+.lang-switch a, .lang-switch span{
+  font-size:16px; color:var(--sub); text-decoration:none;
+  border:1px solid var(--line); border-radius:999px; padding:4px 12px; background:#fff;
+}
+.lang-switch a:hover{color:var(--accent); border-color:var(--accent)}
+.lang-switch span{color:var(--text); border-color:var(--text); font-weight:600}
+@media (max-width:760px){
+  .lang-switch{position:static; justify-content:flex-start; margin-bottom:12px}
+}
 header h1{margin:0; font-size:clamp(20px,2.4vw,26px); letter-spacing:-0.02em}
 header p{margin:4px 0 0; font-size:16px; color:var(--sub)}
 
@@ -88,6 +95,7 @@ button.dl{
 }
 button.dl.ghost{background:#fff; color:var(--accent)}
 button.dl:disabled{opacity:.5; cursor:not-allowed}
+button[hidden]{display:none}
 #scale{width:auto}
 .note{font-size:16px; color:var(--sub); border-top:1px dashed var(--line); padding-top:12px; margin:4px 0 0}
 .note.warn{color:var(--accent); border-top:none; padding-top:0}
@@ -102,3 +110,7 @@ footer a:hover{color:var(--accent)}
 .footer-links{display:flex; flex-wrap:wrap; gap:16px}
 .footer-links a{border:1px solid var(--line); padding:8px 16px; border-radius:6px; font-size:16px}
 .footer-links a:hover{border-color:var(--accent)}
+
+html[lang="zh-Hans"] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+#retry{margin:8px 0}

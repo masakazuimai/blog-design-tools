@@ -1,9 +1,9 @@
-import { FONTS, findFont, loadFont } from "./fonts.js?v=20260910a";
-import { buildLayout } from "./layout.js?v=20260910a";
-import { PAPERS, PENS, findPaper, findPen } from "./presets.js?v=20260910a";
-import { drawCanvas, buildSVG } from "./render.js?v=20260910a";
-import { TEMPLATES, findTemplate } from "./templates.js?v=20260910a";
-import { T, L } from "./i18n.js?v=20260910a";
+import { FONTS, findFont, loadFont, missingChars } from "./fonts.js?v=20261219b";
+import { buildLayout } from "./layout.js?v=20261219b";
+import { PAPERS, PENS, findPaper, findPen } from "./presets.js?v=20261219b";
+import { drawCanvas, buildSVG } from "./render.js?v=20261219b";
+import { TEMPLATES, findTemplate } from "./templates.js?v=20261219b";
+import { T, L, isZh } from "./i18n.js?v=20261219b";
 
 const $ = function (id) { return document.getElementById(id); };
 let currentFont = null;
@@ -40,6 +40,17 @@ function opts() {
 
 function setStatus(msg) { $("status").textContent = msg; }
 
+function missingNote(text) {
+  if (!isZh || !T.missing) return "";
+  const miss = missingChars(currentFont, text);
+  return miss.length ? T.missing(miss.slice(0, 12).join("")) : "";
+}
+
+function showRetry(on) {
+  const b = $("retry");
+  if (b) b.hidden = !on;
+}
+
 function render() {
   if (!currentFont) return;
   const o = opts();
@@ -63,6 +74,7 @@ function render() {
     setStatus(T.preview(outW, outH, lastLayout.items.length)
       + T.exportSize(sc, outW * sc, outH * sc)
       + (lastLayout.overflow ? T.overflow : "")
+      + missingNote(o.text)
       + (o.size !== +$("size").value ? T.shrunk(Math.round(o.size)) : ""));
     ["dlPng", "dlJpg", "dlSvg"].forEach(function (id) { $(id).disabled = false; });
   } catch (e) {
@@ -74,13 +86,23 @@ function render() {
 async function selectFont(id) {
   const meta = findFont(id);
   ["dlPng", "dlJpg", "dlSvg"].forEach(function (i) { $(i).disabled = true; });
+  showRetry(false);
   setStatus(T.loading(L(meta.name)));
+  const onProgress = isZh && T.loadingPct && meta.mb ? function (got) {
+    if (id !== sel.value) return;
+    const pct = Math.min(99, Math.round(got / (meta.mb * 1e6) * 100));
+    setStatus(T.loadingPct(L(meta.name), pct, meta.mb.toFixed(1)));
+  } : undefined;
   try {
-    currentFont = await loadFont(id);
+    const f = await loadFont(id, onProgress);
+    if (id !== sel.value) return;
+    currentFont = f;
     render();
   } catch (e) {
     console.error("フォント読み込み失敗:", e);
+    if (id !== sel.value) return;
     setStatus(T.loadFailed(e.message));
+    showRetry(true);
   }
 }
 
@@ -187,6 +209,10 @@ FONTS.forEach(function (f) {
   sel.appendChild(op);
 });
 sel.addEventListener("change", function () { selectFont(sel.value); });
+if ($("retry")) {
+  $("retry").textContent = T.retry || "";
+  $("retry").addEventListener("click", function () { selectFont(sel.value); });
+}
 
 buildChips("tplSel", TEMPLATES, "free");
 buildChips("paperSel", PAPERS, "rule");
