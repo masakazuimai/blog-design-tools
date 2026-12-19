@@ -22,6 +22,7 @@ header{padding:20px clamp(16px,4vw,32px); border-bottom:1px solid var(--line); b
 @media (max-width:760px){
   .lang-switch{position:static; justify-content:flex-start; margin-bottom:12px}
 }
+.lang-switch:has(> :nth-child(5)){position:static; justify-content:flex-start; margin-bottom:12px}
 header h1{margin:0; font-size:clamp(20px,2.4vw,26px); letter-spacing:-0.02em}
 header p{margin:4px 0 0; font-size:16px; color:var(--sub)}
 
