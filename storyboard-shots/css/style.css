@@ -13,6 +13,7 @@
   --font: "Geist", "Noto Sans JP", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
+:lang(zh-Hans) { --font: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {

@@ -1,7 +1,7 @@
-import { getShot, categoryName } from "./shots/index.js?v=20261128a";
-import { frameSvg, frameSvgWithPhoto } from "./frame.js?v=20261128a";
-import { vocabEn } from "./vocab.js?v=20261128a";
-import { t } from "./i18n.js?v=20261128a";
+import { getShot, categoryName } from "./shots/index.js?v=20261219a";
+import { frameSvg, frameSvgWithPhoto } from "./frame.js?v=20261219a";
+import { vocabEn } from "./vocab.js?v=20261219a";
+import { LANG, t } from "./i18n.js?v=20261219a";
 
 const sentence = (s) => (s ? `${s.replace(/[.\s]+$/, "")}.` : "");
 const camera = (v) => ["shot", "angle", "move"].map((k) => vocabEn(k, v[k])).filter(Boolean).join(", ");
@@ -104,7 +104,7 @@ export const sheetSvg = async (items) => {
 <text x="${x}" y="${y + FH + 26}" font-size="18" font-weight="700" fill="#111">${String(i + 1).padStart(2, "0")}${t("sheetSep")}${esc(shot.name)}</text>
 <text x="${x}" y="${y + FH + 44}" font-size="13" fill="#999">${esc(t("sheetTime")(range, it.dur, categoryName(shot.cat)))}</text>${desc}`;
   }).join("\n");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="'Hiragino Sans','Noto Sans JP',sans-serif">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="${LANG === "zh" ? "'PingFang SC','Microsoft YaHei','Noto Sans SC'" : "'Hiragino Sans','Noto Sans JP'"},sans-serif">
 <rect width="${width}" height="${height}" fill="#fff"/>
 ${cells}
 </svg>`;

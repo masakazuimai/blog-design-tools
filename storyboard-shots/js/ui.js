@@ -1,4 +1,4 @@
-import { t } from "./i18n.js?v=20261128a";
+import { t } from "./i18n.js?v=20261219a";
 
 let toastTimer = 0;
 export const toast = (message) => {

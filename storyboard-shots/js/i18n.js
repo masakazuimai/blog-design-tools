@@ -1,4 +1,5 @@
-export const LANG = typeof document !== "undefined" && document.documentElement.lang === "en" ? "en" : "ja";
+const htmlLang = typeof document !== "undefined" ? document.documentElement.lang : "";
+export const LANG = htmlLang === "en" ? "en" : htmlLang === "zh-Hans" ? "zh" : "ja";
 
 const STR = {
   ja: {
@@ -56,6 +57,34 @@ const STR = {
     moveInDesc: "Set in the prompt text",
     moveDemo: (name) => `Camera move example: ${name}`,
     vocabLabels: { shot: "Size", angle: "Angle", move: "Camera move", light: "Light" },
+  },
+  zh: {
+    all: "全部",
+    learnMore: "查看详情",
+    openDetail: (name) => `查看${name}的详情`,
+    addToBoard: "＋加入分镜",
+    added: "已加入分镜",
+    copied: "已复制",
+    copyFailed: "复制失败，请选中文字后手动复制",
+    copiedPrompt: "提示词已复制",
+    copiedForDomoai: "提示词已复制，请粘贴到 DomoAI 的输入框",
+    pngFailed: "无法导出 PNG",
+    jsonSaved: "可在 Video Scenario Maker（英文界面）的“Open JSON”中读取",
+    addFirst: "请先添加镜头",
+    prev: "前移",
+    next: "后移",
+    remove: "移除",
+    shot: "镜头",
+    seconds: "秒数",
+    descLabel: "场景描述（建议用英文）",
+    total: (n, sec) => `${n}个镜头，共${sec}秒`,
+    sheetTime: (range, dur, cat) => `${range}（${dur}秒）· ${cat}`,
+    sheetSep: "　",
+    boardTitle: "分镜脚本",
+    none: "不指定",
+    moveInDesc: "在提示词描述中指定",
+    moveDemo: (name) => `运镜示例：${name}`,
+    vocabLabels: { shot: "景别", angle: "角度", move: "运镜", light: "光线" },
   },
 };
 

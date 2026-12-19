@@ -1,10 +1,11 @@
-import MORE_SHOTS from "./more.js?v=20261128a";
-import ADVANCED_SHOTS from "./advanced.js?v=20261128a";
-import EDIT_SHOTS from "./edit.js?v=20261128a";
-import FIFTH_SHOTS from "./fifth.js?v=20261128a";
-import LENS_COMP_SHOTS from "./lens-comp.js?v=20261128a";
-import { CATEGORY_EN, META_EN } from "./en-meta.js?v=20261128a";
-import { LANG } from "../i18n.js?v=20261128a";
+import MORE_SHOTS from "./more.js?v=20261219a";
+import ADVANCED_SHOTS from "./advanced.js?v=20261219a";
+import EDIT_SHOTS from "./edit.js?v=20261219a";
+import FIFTH_SHOTS from "./fifth.js?v=20261219a";
+import LENS_COMP_SHOTS from "./lens-comp.js?v=20261219a";
+import { CATEGORY_EN, META_EN } from "./en-meta.js?v=20261219a";
+import { CATEGORY_ZH, META_ZH } from "./zh-meta.js?v=20261219a";
+import { LANG } from "../i18n.js?v=20261219a";
 
 
 const CATEGORIES_JA = [
@@ -204,9 +205,11 @@ const RAW_SHOTS = [
 
 export const CATEGORIES = LANG === "en"
   ? CATEGORIES_JA.map((c) => ({ ...c, name: CATEGORY_EN[c.id] }))
-  : CATEGORIES_JA;
+  : LANG === "zh"
+    ? CATEGORIES_JA.map((c) => ({ ...c, name: CATEGORY_ZH[c.id] }))
+    : CATEGORIES_JA;
 
-const localize = (s) => (LANG === "en" ? { ...s, ...META_EN[s.id] } : s);
+const localize = (s) => (LANG === "en" ? { ...s, ...META_EN[s.id] } : LANG === "zh" ? { ...s, ...META_ZH[s.id] } : s);
 
 const imageUrl = (id) => new URL(`../../img/${id}.webp`, import.meta.url).href;
 export const SHOTS = [...RAW_SHOTS, ...MORE_SHOTS, ...ADVANCED_SHOTS, ...FIFTH_SHOTS, ...LENS_COMP_SHOTS, ...EDIT_SHOTS].map((s) => ({ ...localize(s), image: imageUrl(s.id) }));

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-PT6PZ5N2");
+    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用说明与常见问题｜运镜·景别图鉴（免费的 AI 视频提示词工具）</title>
+<meta name="description" content="运镜·景别图鉴的使用方法：查找镜头、复制视频 AI 提示词、把镜头排成分镜、导出 PNG 与 JSON、交给 Video Scenario Maker 继续制作，以及常见问题解答。">
+<link rel="canonical" href="https://codequest.work/generator/storyboard-shots/zh-hans/howto.html">
+<link rel="alternate" hreflang="ja" href="https://codequest.work/generator/storyboard-shots/howto.html">
+<link rel="alternate" hreflang="en" href="https://codequest.work/generator/storyboard-shots/en/howto.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://codequest.work/generator/storyboard-shots/zh-hans/howto.html">
+<link rel="alternate" hreflang="x-default" href="https://codequest.work/generator/storyboard-shots/howto.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CodeQuest.work">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="使用说明与常见问题｜运镜·景别图鉴">
+<meta property="og:description" content="查找镜头、复制视频 AI 提示词、搭建分镜、导出 PNG 与 JSON，以及常见问题。">
+<meta property="og:url" content="https://codequest.work/generator/storyboard-shots/zh-hans/howto.html">
+<meta property="og:image" content="https://codequest.work/generator/storyboard-shots/assets/og-zh-hans.png?v=20261219a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="运镜·景别图鉴——AI 视频常用的电影镜头与提示词">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用说明与常见问题｜运镜·景别图鉴">
+<meta name="twitter:description" content="查找镜头、复制视频 AI 提示词、搭建分镜、导出 PNG 与 JSON，以及常见问题。">
+<meta name="twitter:image" content="https://codequest.work/generator/storyboard-shots/assets/og-zh-hans.png?v=20261219a">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "如何用运镜·景别图鉴搭建分镜，并生成视频 AI 用的提示词",
+      "description": "挑选基础与进阶电影镜头，排好顺序，调整时长和场景描述，再导出视频 AI 用的提示词，或把分镜保存为 PNG 或 JSON。",
+      "tool": { "@type": "HowToTool", "name": "运镜·景别图鉴（免费的浏览器工具）" },
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "查找镜头", "text": "按类别筛选镜头一览，找到想要的镜头。" },
+        { "@type": "HowToStep", "position": 2, "name": "查看镜头含义与 AI 生成技巧", "text": "打开“查看详情”，了解适用场景、这个镜头传达什么以及 AI 生成技巧，再复制英文提示词。" },
+        { "@type": "HowToStep", "position": 3, "name": "加入分镜", "text": "点击“＋加入分镜”，把镜头排到搭建分镜的视图里。" },
+        { "@type": "HowToStep", "position": 4, "name": "调整顺序与场景", "text": "用箭头调整顺序，再根据你的视频更换镜头、修改时长和场景描述。" },
+        { "@type": "HowToStep", "position": 5, "name": "导出", "text": "复制带时间的提示词，把分镜保存为 PNG，或保存 Video Scenario Maker 用的 JSON。" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "免费吗？", "acceptedAnswer": { "@type": "Answer", "text": "免费。所有镜头和分镜搭建功能都无需注册即可使用。复制的提示词和导出的分镜可以用于商业视频制作。" } },
+        { "@type": "Question", "name": "适用于哪些视频 AI？", "acceptedAnswer": { "@type": "Answer", "text": "适用于任何接受英文文字指令的视频 AI。每条提示词由三句简短的话组成：场景、镜头（景别、角度、运镜）和光线，可以根据所用的工具增减措辞。" } },
+        { "@type": "Question", "name": "镜头的示例照片可以使用吗？", "acceptedAnswer": { "@type": "Answer", "text": "照片是构图示例，由 AI 生成，不包含真实人物。可以放进分镜 PNG，用于提案和会议。" } },
+        { "@type": "Question", "name": "做好的分镜会被保存吗？", "acceptedAnswer": { "@type": "Answer", "text": "镜头的顺序、时长和场景描述会自动保存在你的浏览器里，不会发送到服务器。换浏览器或设备后不会同步，需要保留请导出 PNG 或 JSON。" } },
+        { "@type": "Question", "name": "和 Video Scenario Maker 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "运镜·景别图鉴帮你决定用哪些镜头、按什么顺序。Video Scenario Maker 则用来添加台词、参考图和音乐，完成视频 AI 用的脚本。这里保存的 JSON 可以直接在 Video Scenario Maker 中通过“Open JSON”打开。" } },
+        { "@type": "Question", "name": "什么是分镜？", "acceptedAnswer": { "@type": "Answer", "text": "视频的蓝图。拍摄（或生成）之前，逐个画面规划用哪些镜头、什么景别、角度和运镜、各持续几秒。" } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://codequest.work/" },
+        { "@type": "ListItem", "position": 2, "name": "工具", "item": "https://codequest.work/en/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "运镜·景别图鉴", "item": "https://codequest.work/generator/storyboard-shots/zh-hans/" },
+        { "@type": "ListItem", "position": 4, "name": "使用说明与常见问题", "item": "https://codequest.work/generator/storyboard-shots/zh-hans/howto.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../css/style.css?v=20261219a">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4871781946658288" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PT6PZ5N2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="cq-ad" data-ad-position="top">
+  <style>.cq-ad{box-sizing:border-box;width:320px;max-width:100%;min-height:132px;margin:12px auto 16px;flex-shrink:0;text-align:center}.cq-ad .cq-ad-unit{width:320px;height:100px}@media (min-width:800px){.cq-ad{width:728px;min-height:122px}.cq-ad .cq-ad-unit{width:728px;height:90px}}.cq-ad:has(ins[data-ad-status="unfilled"]){display:none !important}</style>
+  <div style="font-size:16px;line-height:1.5;color:#808080;margin-bottom:8px">广告</div>
+  <ins class="adsbygoogle cq-ad-unit" style="display:block" data-ad-client="ca-pub-4871781946658288" data-ad-slot="1960671626"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<header class="site-head">
+  <div class="site-head__inner">
+    <div class="site-head__title">
+      <p class="doc-crumb"><a href="./">运镜·景别图鉴</a> / 使用说明与常见问题</p>
+      <h1>使用说明与常见问题</h1>
+    </div>
+    <div class="head-links">
+      <a class="howto-link" href="./">打开工具 →</a>
+      <a class="howto-link" href="../howto.html" hreflang="ja">日本語</a>
+      <a class="howto-link" href="../en/howto.html" hreflang="en">English</a>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+  <p class="doc-lead"><strong>运镜·景别图鉴是一个免费工具，用示例照片展示 110 种基础与进阶电影镜头，并可复制视频 AI 用的英文提示词。</strong>把镜头排起来，就能搭出带时间的分镜，再导出为一条提示词、PNG 或 JSON。无需注册，内容也不会发送到服务器。</p>
+
+  <nav class="doc-toc" aria-label="目录">
+    <a href="#what">什么是分镜？</a>
+    <a href="#steps">基本用法</a>
+    <a href="#board">搭建分镜</a>
+    <a href="#prompt">提示词的构成</a>
+    <a href="#export">导出格式</a>
+    <a href="#categories">镜头类别</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+
+  <section id="what">
+    <h2>什么是分镜？</h2>
+    <p>分镜是视频的蓝图。拍摄之前（或用 AI 生成之前），先逐个画面决定用哪些镜头、什么景别、角度和运镜、每个镜头持续几秒、按什么顺序排列。视频 AI 最擅长按“一个镜头一条指令”来执行，先把分镜定好，就能减少返工。</p>
+    <p>这里的每个镜头除了构图的示例照片，还附有<strong>这个镜头传达什么</strong>和<strong>AI 生成技巧</strong>。</p>
+  </section>
+
+  <section id="steps">
+    <h2>基本用法</h2>
+    <ol class="doc-steps">
+      <li><strong>查找镜头</strong><span>在“镜头一览”里按类别筛选：交代环境、景别、人物关系与对话、角度与视点、运镜、焦点与镜头、构图、效果，以及转场与剪辑。带运镜的镜头，把鼠标放在照片上就能看到它是怎么动的。</span></li>
+      <li><strong>查看镜头含义与 AI 生成技巧</strong><span>点击卡片上的“查看详情”，可以看到适用场景、这个镜头传达什么、AI 生成技巧，以及它的景别、角度、运镜和光线设置。</span></li>
+      <li><strong>复制提示词</strong><span>在详情里点击“复制提示词”，就能复制这个镜头的英文提示词，粘贴到你用的视频 AI 里。</span></li>
+    </ol>
+  </section>
+
+  <section id="board">
+    <h2>搭建分镜</h2>
+    <ol class="doc-steps">
+      <li><strong>添加镜头</strong><span>在列表或详情里点击“＋加入分镜”，画面就会出现在“搭建分镜”里。“插入基础镜头序列”会一次加入七个镜头，从远景开场，推近，最后拉远收尾。</span></li>
+      <li><strong>调整顺序与更换镜头</strong><span>用 ← → 调整顺序，用下拉菜单换成别的镜头。你已经修改过的时长和场景描述会保留。</span></li>
+      <li><strong>修改时长与场景</strong><span>为每个画面设置时长（1–60 秒），并改写场景描述。每个画面的起止时间和总时长会自动计算。</span></li>
+      <li><strong>导出</strong><span>用右上方的按钮复制提示词、把分镜保存为 PNG，或保存 Video Scenario Maker 用的 JSON。</span></li>
+    </ol>
+    <p>你的分镜会自动保存在浏览器里。如果想在别的设备上继续，请先导出 PNG 或 JSON。</p>
+  </section>
+
+  <section id="prompt">
+    <h2>提示词的构成</h2>
+    <p>每个镜头的提示词由三句简短的英文组成：<strong>场景、镜头和光线</strong>。提示词保持英文，是为了让视频 AI 能直接理解。</p>
+    <pre class="code__body"><code>A close-up of a woman by a rainy window as she slowly starts to smile. Camera: close-up, eye-level angle, static camera. Lighting: natural daylight.</code></pre>
+    <p>复制整个分镜时，开头会写上总时长和镜头数量，以及保持角色和画面风格一致的指示，后面按顺序列出带时间的镜头，格式为 <code>[0:00–0:04] Shot 1: …</code>。</p>
+  </section>
+
+  <section id="export">
+    <h2>导出格式</h2>
+    <div class="doc-table">
+      <table>
+        <thead><tr><th>格式</th><th>适合用来</th></tr></thead>
+        <tbody>
+          <tr><td>提示词（单个镜头）</td><td>一个镜头一个镜头地生成视频。在详情里复制即可。</td></tr>
+          <tr><td>提示词（整个分镜）</td><td>一次生成多个相连的镜头。会得到一条带时间的提示词。</td></tr>
+          <tr><td>PNG</td><td>用于提案、会议或聊天的分镜图。照片、编号、时间和场景描述排在三列的版面上。</td></tr>
+          <tr><td>JSON</td><td>在 <a href="../../video-scenario-maker/en/">Video Scenario Maker</a>（英文界面）里用“Open JSON”打开，继续添加台词、参考图和音乐。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="categories">
+    <h2>镜头类别</h2>
+    <p>交代环境（5）、景别（6）、人物关系与对话（9）、角度与视点（12）、运镜（38）、焦点与镜头（13）、构图（9）、效果（12）、转场与剪辑（6），共 110 个镜头。从航拍、中景、过肩、仰拍、推镜等基础镜头，到荷兰角、移焦、插入镜头、空镜头等衔接场景的镜头都有。运镜除了基本的摇、俯仰摇和推拉，还收录了电影和广告里常用的手法：滑动变焦（希区柯克变焦）、摇臂升降、横移滑轨、急推变焦、甩镜头、身体固定镜头（Snorricam）、FPV 穿越机俯冲、子弹时间、垂直升降、滚转镜头、延时移动（Hyperlapse）、斯坦尼康跟拍、长镜头、弧线镜头、飞越镜头、视差运镜和上升环绕。焦点与镜头涵盖移焦、深焦、浅景深、焦点浮现、分割屈光镜、长焦、鱼眼和变形宽银幕质感；构图涵盖三分法、对称、留白和引导线；效果还包括延时摄影、变速、定格和无缝循环。转场与剪辑介绍连接镜头的方式：淡出、圈出、形态剪辑、切出镜头、平行剪辑和蒙太奇。</p>
+    <p>镜头名称和说明参考了中文影视制作中常见的叫法（如景别、推拉摇移跟），不同剧组、不同教材的叫法可能略有差异。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <div class="doc-faq">
+      <details open><summary>免费吗？</summary><p>免费。所有镜头和分镜搭建功能都无需注册即可使用。复制的提示词和导出的分镜可以用于商业视频制作。</p></details>
+      <details><summary>适用于哪些视频 AI？</summary><p>适用于任何接受英文文字指令的视频 AI。每条提示词由三句简短的话组成：场景、镜头（景别、角度、运镜）和光线，可以根据所用的工具增减措辞。</p></details>
+      <details><summary>镜头的示例照片可以使用吗？</summary><p>照片是构图示例，由 AI 生成，不包含真实人物。可以放进分镜 PNG，用于提案和会议。</p></details>
+      <details><summary>做好的分镜会被保存吗？</summary><p>镜头的顺序、时长和场景描述会自动保存在你的浏览器里，不会发送到服务器。换浏览器或设备后不会同步，需要保留请导出 PNG 或 JSON。</p></details>
+      <details><summary>和 Video Scenario Maker 有什么区别？</summary><p>运镜·景别图鉴帮你决定用哪些镜头、按什么顺序。Video Scenario Maker 则用来添加台词、参考图和音乐，完成视频 AI 用的脚本。这里保存的 JSON 可以直接在 Video Scenario Maker 中通过“Open JSON”打开。</p></details>
+      <details><summary>什么是分镜？</summary><p>视频的蓝图。拍摄（或生成）之前，逐个画面规划用哪些镜头、什么景别、角度和运镜、各持续几秒。</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>相关工具</h2>
+    <ul class="doc-links">
+      <li><a href="../../video-scenario-maker/en/">Video Scenario Maker</a>（英文界面）— 添加台词、参考图和音乐，完成视频 AI 用的脚本</li>
+      <li><a href="../../wireframe-patterns/en/">Wireframe Patterns</a>（英文界面）— 复制常见的网页版块 HTML/CSS</li>
+      <li><a href="../../image-upscaler/en/">Image Upscaler</a>（英文界面）— 提高参考图的分辨率</li>
+      <li><a href="../../bg-remover/en/">Background Remover</a>（英文界面）— 把人物或商品从背景中抠出来</li>
+    </ul>
+  </section>
+
+  <p class="doc-cta"><a class="btn" href="./">打开运镜·景别图鉴</a></p>
+</main>
+
+<div class="cq-ad cq-ad-foot" data-ad-position="foot">
+  <style>.cq-ad.cq-ad-foot{min-height:0;margin:48px auto 40px}</style>
+  <div style="font-size:16px;line-height:1.5;color:#808080;margin-bottom:8px">广告</div>
+  <ins class="adsbygoogle cq-ad-unit" style="display:block" data-ad-client="ca-pub-4871781946658288" data-ad-slot="1960671626"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="site-foot">
+  <span>&copy; <span class="cq-year">2026</span>
+    <script>document.currentScript.previousElementSibling.textContent = new Date().getFullYear();</script>
+    运镜·景别图鉴 | 制作： <a href="https://codequest.work/" target="_blank" rel="noopener">CodeQuest.work</a></span>
+  <div class="footer-links">
+    <a href="https://www.domoai.app/home?via=storyboard-shots" target="_blank" rel="sponsored noopener">用 DomoAI 制作视频（推广） &rarr;</a>
+    <a href="https://seo.codequest.work" target="_blank" rel="noopener">Direbase &rarr;</a>
+    <a href="https://codequest.work/en/tools/" target="_blank" rel="noopener">更多工具 &rarr;</a>
+  </div>
+</footer>
+</body>
+</html>

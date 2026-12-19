@@ -1,7 +1,7 @@
-import { initGallery } from "./gallery.js?v=20261128a";
-import { initDetail } from "./detail.js?v=20261128a";
-import { initBoardView } from "./board-view.js?v=20261128a";
-import { track } from "./ui.js?v=20261128a";
+import { initGallery } from "./gallery.js?v=20261219a";
+import { initDetail } from "./detail.js?v=20261219a";
+import { initBoardView } from "./board-view.js?v=20261219a";
+import { track } from "./ui.js?v=20261219a";
 
 const openDetail = initDetail();
 initBoardView();

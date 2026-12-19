@@ -1,11 +1,11 @@
-import { getShot, categoryName } from "./shots/index.js?v=20261128a";
-import { frameHtml } from "./frame.js?v=20261128a";
-import { VOCAB, vocabLabel } from "./vocab.js?v=20261128a";
-import { shotPrompt } from "./output.js?v=20261128a";
-import { addItem } from "./builder.js?v=20261128a";
-import { copyText, toast, track } from "./ui.js?v=20261128a";
-import { t } from "./i18n.js?v=20261128a";
-import { hasDemo, demoPoster, demoSources, reducedMotion } from "./move-demo.js?v=20261128a";
+import { getShot, categoryName } from "./shots/index.js?v=20261219a";
+import { frameHtml } from "./frame.js?v=20261219a";
+import { VOCAB, vocabLabel } from "./vocab.js?v=20261219a";
+import { shotPrompt } from "./output.js?v=20261219a";
+import { addItem } from "./builder.js?v=20261219a";
+import { copyText, toast, track } from "./ui.js?v=20261219a";
+import { t } from "./i18n.js?v=20261219a";
+import { hasDemo, demoPoster, demoSources, reducedMotion } from "./move-demo.js?v=20261219a";
 
 const $ = (id) => document.getElementById(id);
 
