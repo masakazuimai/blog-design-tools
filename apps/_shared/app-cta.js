@@ -1,4 +1,13 @@
 (function () {
+  var menta = document.querySelector(".menta-cta");
+  if (menta) {
+    menta.querySelector("a").addEventListener("click", function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "menta_click", place: menta.getAttribute("data-place") || "" });
+    });
+  }
+})();
+(function () {
   var line = document.querySelector(".app-line");
   if (!line) return;
   if (/Android/i.test(navigator.userAgent)) { line.remove(); return; }

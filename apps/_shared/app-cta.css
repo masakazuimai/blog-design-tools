@@ -19,3 +19,12 @@
   .app-cta__qr { display: none; }
   .app-cta__btn { display: block; text-align: center; }
 }
+.menta-cta { margin: 28px auto 0; max-width: 40em; padding: clamp(16px, 3vw, 24px); background: var(--elevated); border: 1px solid var(--border); border-left: 3px solid var(--amber); border-radius: 12px; text-align: left; }
+.menta-cta .menta-cta__title { font-size: 18px; text-wrap: balance; font-weight: 600; line-height: 1.5; color: var(--text); margin: 0 0 8px; letter-spacing: 0; }
+.clear-card .menta-cta .menta-cta__text { color: var(--text-sub); margin: 0 0 16px; line-height: 1.7; }
+.menta-cta__title span, .menta-cta__text span { display: inline-block; }
+.menta-cta__btn { display: inline-block; padding: 12px 24px; border-radius: 8px; background: #ffffff; color: #0a0a0a; font-weight: 600; text-decoration: none; }
+.menta-cta__btn:hover { opacity: .85; }
+@media (max-width: 768px) {
+  .menta-cta__btn { display: block; text-align: center; }
+}
