@@ -1,5 +1,5 @@
 
-import { NOTE_COLORS } from "./config.js?v=20260624ad"
+import { NOTE_COLORS } from "./config.js?v=20261222a"
 
 const ROLE_LABEL = { user: "あなた", assistant: "AI" }
 

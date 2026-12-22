@@ -12,7 +12,7 @@ export const PROVIDERS = {
     models: [
       { id: "", label: "自動（おまかせ）" },
       { id: "gpt-5.4-nano", label: "GPT（gpt-5.4-nano）" },
-      { id: "claude-sonnet-4", label: "Claude（sonnet-4）" },
+      { id: "claude-sonnet-5-6", label: "Claude（sonnet-5-6）" },
       { id: "gemini-2.5-flash-lite", label: "Gemini（2.5-flash-lite）" },
     ],
   },
@@ -22,8 +22,8 @@ export const PROVIDERS = {
     keyHint: "Google AI Studio の無料APIキー",
     keyUrl: "https://aistudio.google.com/apikey",
     models: [
-      { id: "gemini-2.5-flash", label: "gemini-2.5-flash" },
-      { id: "gemini-2.0-flash", label: "gemini-2.0-flash" },
+      { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite" },
+      { id: "gemini-3.8-flash", label: "gemini-3.8-flash" },
     ],
   },
   groq: {
@@ -32,8 +32,8 @@ export const PROVIDERS = {
     keyHint: "Groq Console の無料APIキー",
     keyUrl: "https://console.groq.com/keys",
     models: [
-      { id: "llama-3.3-70b-versatile", label: "llama-3.3-70b-versatile" },
-      { id: "llama-3.1-8b-instant", label: "llama-3.1-8b-instant" },
+      { id: "openai/gpt-oss-120b", label: "openai/gpt-oss-120b" },
+      { id: "openai/gpt-oss-20b", label: "openai/gpt-oss-20b" },
     ],
   },
   claude: {

@@ -1,5 +1,5 @@
 
-import { PROVIDERS, NOTE_COLORS, NOTE_DEFAULTS, DEFAULT_SETTINGS, STORAGE_KEYS } from "./config.js?v=20260624ad"
+import { PROVIDERS, NOTE_COLORS, NOTE_DEFAULTS, DEFAULT_SETTINGS, STORAGE_KEYS } from "./config.js?v=20261222a"
 import { loadJson, saveJson } from "./storage.js?v=20260624ad"
 import { callAI } from "./ai.js?v=20260624ad"
 import { processAttachment } from "./image.js?v=20260624ad"
@@ -349,7 +349,7 @@ function initSettings() {
   })
   providerSel.value = settings.provider
   populateModels(settings.provider)
-  if (settings.model) modelSel.value = settings.model
+  if (PROVIDERS[settings.provider].models.some((m) => m.id === settings.model)) modelSel.value = settings.model
   settings = { ...settings, model: modelSel.value }
   applyKeyUi(settings.provider)
 
