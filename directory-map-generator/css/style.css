@@ -283,6 +283,12 @@ body {
 .tool.tpl-btn span {
   white-space: nowrap;
 }
+@media (max-width: 1340px) {
+  .tool.tpl-btn {
+    position: static;
+    transform: none;
+  }
+}
 .wire-tools {
   display: flex;
   align-items: center;
