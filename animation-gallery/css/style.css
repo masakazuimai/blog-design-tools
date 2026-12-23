@@ -2324,3 +2324,17 @@
         color: #475569;
         line-height: 1.8;
       }
+
+@media (max-width: 768px) {
+  .lang-switch {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0 0 12px auto;
+    font-size: 1rem;
+  }
+}

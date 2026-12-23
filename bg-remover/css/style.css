@@ -759,3 +759,17 @@ footer a:hover { color: #3b82f6; }
   footer { flex-direction: column; gap: 16px; padding: 24px 16px; text-align: center; }
   .footer-links { flex-wrap: wrap; justify-content: center; }
 }
+
+@media (max-width: 768px) {
+  .lang-switch {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0 0 12px auto;
+    font-size: 1rem;
+  }
+}

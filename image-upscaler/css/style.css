@@ -235,3 +235,17 @@ body.is-ai-mode .standard-only { display: none; }
 }
 .actions { align-items: stretch; }
 .actions button:disabled { opacity: 0.6; cursor: wait; }
+
+@media (max-width: 768px) {
+  .lang-switch {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0 0 12px auto;
+    font-size: 1rem;
+  }
+}
