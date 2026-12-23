@@ -1,0 +1,11 @@
+{
+  "name": "codequest-bet-theme",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.client.js"], "fallthrough": false }],
+  "routes": [{ "pattern": "codequest.work/api/bet/*", "zone_name": "codequest.work" }],
+  "workers_dev": false,
+  "observability": { "enabled": false },
+  "d1_databases": [{ "binding": "DB", "database_name": "codequest-bet-theme", "database_id": "作成後に入れる" }],
+  "ratelimits": [{ "name": "RL", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }]
+}
