@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>和同開珎パズルを解くツール【無料】真ん中の漢字を自動で探す</title>
+    <meta name="description" content="和同開珎の漢字パズルが解けないときの無料ツール。上下左右の漢字を入れると、真ん中に入る字の候補を二字熟語と読みつきで表示します。1字だけでも調べられます。問題に挑戦することもできます。" />
+    <meta name="cq-tool-category" content="practice" />
+    <link rel="canonical" href="https://codequest.work/generator/wadokaichin-solver/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://codequest.work/generator/wadokaichin-solver/" />
+    <meta property="og:title" content="和同開珎パズルを解くツール【無料】" />
+    <meta property="og:description" content="上下左右の漢字を入れると、真ん中の字の候補を二字熟語と読みつきで表示します。" />
+    <meta property="og:image" content="https://codequest.work/generator/wadokaichin-solver/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="CodeQuest.work" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-PT6PZ5N2");
+    </script>
+    <link rel="stylesheet" href="css/style.css?v=20261223b" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "和同開珎パズルを解くツール",
+        "url": "https://codequest.work/generator/wadokaichin-solver/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ja",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+        "publisher": { "@type": "Organization", "name": "CodeQuest.work", "url": "https://codequest.work/" }
+      }
+    </script>
+  </head>
+  <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PT6PZ5N2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <main>
+      <section aria-labelledby="title">
+        <h1 id="title"><span>和同開珎パズルを</span><span>解くツール</span></h1>
+        <p class="lead">わかっている漢字を、まわりの四角に入れてください。真ん中の四角に入る字を探します。1字だけでも調べられます。</p>
+
+        <div class="coin" id="solver">
+          <input class="cell top" data-side="top" type="text" autocomplete="off" aria-label="上の漢字" />
+          <span class="arrow a-top" aria-hidden="true">▼</span>
+          <input class="cell left" data-side="left" type="text" autocomplete="off" aria-label="左の漢字" />
+          <span class="arrow a-left" aria-hidden="true">▶</span>
+          <output class="hole" id="hole" aria-label="真ん中の字の候補">？</output>
+          <span class="arrow a-right" aria-hidden="true">▶</span>
+          <input class="cell right" data-side="right" type="text" autocomplete="off" aria-label="右の漢字" />
+          <span class="arrow a-bottom" aria-hidden="true">▼</span>
+          <input class="cell bottom" data-side="bottom" type="text" autocomplete="off" aria-label="下の漢字" />
+        </div>
+
+        <p class="actions">
+          <button type="button" class="btn" id="example">例を入れてみる</button>
+          <button type="button" class="btn" id="clear">全部消す</button>
+        </p>
+
+        <p class="status" id="status" role="status">矢印の向きに読むと二字熟語になります。</p>
+        <ol class="results" id="results"></ol>
+        <button type="button" class="btn wide" id="more" hidden>ほかの候補も見る</button>
+      </section>
+
+      <section aria-labelledby="quiz-title">
+        <h2 id="quiz-title">問題に挑戦する（5問）</h2>
+        <p class="lead">真ん中の穴に入る字を、下の8字から選んでください。</p>
+        <p class="count" id="q-count"></p>
+        <div class="coin" id="quiz">
+          <span class="cell top"></span>
+          <span class="arrow a-top" aria-hidden="true">▼</span>
+          <span class="cell left"></span>
+          <span class="arrow a-left" aria-hidden="true">▶</span>
+          <span class="hole">？</span>
+          <span class="arrow a-right" aria-hidden="true">▶</span>
+          <span class="cell right"></span>
+          <span class="arrow a-bottom" aria-hidden="true">▼</span>
+          <span class="cell bottom"></span>
+        </div>
+        <div class="choices" id="choices"></div>
+        <p class="status" id="q-status" role="status"></p>
+        <p class="actions">
+          <button type="button" class="btn" id="hint">ヒントを見る</button>
+          <button type="button" class="btn primary" id="next" hidden>次の問題へ</button>
+        </p>
+        <ul class="notes" id="notes"></ul>
+      </section>
+
+      <section class="app" aria-labelledby="app-title">
+        <h2 id="app-title">続きは iPhone アプリで</h2>
+        <p>「漢字パズル 和同開珎」は、大きな文字で遊べるアプリです。無料で200問を解けます（広告が表示されます。追加の問題は有料です）。</p>
+        <p><a class="btn primary wide" id="app-link" href="https://codequest.work/app/kanji/site" target="_blank" rel="noopener">App Store でアプリを見る</a></p>
+      </section>
+
+      <section aria-labelledby="how-title">
+        <h2 id="how-title">和同開珎パズルの解き方</h2>
+        <p>真ん中の1字と、まわりの4字で二字熟語を4つ作るパズルです。上と左の字は「その字＋真ん中」、右と下の字は「真ん中＋その字」の順に読みます。</p>
+        <p>手がかりが少ないときは、まず思いつく熟語が多い字のところから考えると、候補を絞りやすくなります。</p>
+        <h3>候補が出ないとき</h3>
+        <p>漢字の入れ間違いと、入れた場所（上下左右）を確かめてください。辞書にない熟語を使う問題もあります。3字以上を入れて全部そろう字がないときは、1字だけ合わないものを表示します。</p>
+        <h3>候補がたくさん出るとき</h3>
+        <p>入れる字を増やすほど絞れます。よく使う熟語ができる字から順に並べています。</p>
+      </section>
+
+      <p class="credit">
+        熟語と読みのデータは
+        <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict</a>・<a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a>（© <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">EDRDG</a>）を抜き出して使っています。抜き出したデータも
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>（<a href="data/LICENSE.txt">説明</a>）です。
+      </p>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 和同開珎パズルを解くツール | Created by <a href="https://codequest.work/" target="_blank" rel="noopener">CodeQuest.work</a></span>
+      <div class="footer-links">
+        <a href="https://codequest.work/wadokaichin-puzzle/">和同開珎パズルとは</a>
+        <a href="https://codequest.work/tools/">その他のツール &rarr;</a>
+      </div>
+    </footer>
+
+    <script src="js/solver.js?v=20261223b"></script>
+    <script src="js/quiz-data.js?v=20261223b"></script>
+    <script src="js/main.js?v=20261223b"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+このフォルダのデータは JMdict / KANJIDIC2（© Electronic Dictionary Research and Development Group）から
+二字熟語・読み・学年を抜き出して形を変えたものです。
+同じ条件（CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/deed.ja）で利用できます。
+元データ: https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+利用条件: https://www.edrdg.org/edrdg/licence.html

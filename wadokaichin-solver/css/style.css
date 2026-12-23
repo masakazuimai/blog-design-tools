@@ -1,0 +1,50 @@
+:root{--washi:#f4f4f0;--sumi:#262421;--usuzumi:#5e5a54;--kei:#d8d5cc;--dou:#a9824f;--dou-d:#7a5b33;--roku:#3f7563;--bengara:#9a3b2e;--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--washi);color:var(--sumi);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:1.125rem;line-height:1.8}
+main{max-width:600px;margin:0 auto;padding:0 20px 24px}
+section{padding:32px 0;border-bottom:1px solid var(--kei)}
+h1,h2,h3{font-family:var(--mincho);font-weight:600;line-height:1.4;letter-spacing:-.01em;margin:0 0 12px}
+h1{font-size:clamp(1.6rem,7.4vw,2.25rem)}
+h1 span{display:inline-block}
+h2{font-size:clamp(1.4rem,6vw,1.75rem)}
+h3{font-size:1.25rem;margin-top:28px}
+p{margin:0 0 12px}
+a{color:var(--roku)}
+.coin{container-type:inline-size;width:min(100%,400px);aspect-ratio:1;margin:20px auto;display:grid;grid-template-columns:1fr .5fr 1.15fr .5fr 1fr;grid-template-rows:1fr .5fr 1.15fr .5fr 1fr;place-items:center;padding:5%;border-radius:50%;background:var(--dou);border:6px solid var(--dou-d);box-shadow:inset 0 0 0 5px #c9a672}
+.cell{width:19cqw;height:19cqw;margin:0;padding:0;border:2px solid var(--dou-d);border-radius:8px;background:var(--washi);color:var(--sumi);font-family:var(--mincho);font-size:11cqw;line-height:1;text-align:center;display:flex;align-items:center;justify-content:center}
+input.cell{display:block;background:#fff;border-style:dashed;appearance:none}
+input.cell:not(:placeholder-shown){border-style:solid}
+.top{grid-area:1/3}.left{grid-area:3/1}.right{grid-area:3/5}.bottom{grid-area:5/3}
+.arrow{color:var(--sumi);font-size:max(16px,5cqw);line-height:1}
+.a-top{grid-area:2/3}.a-left{grid-area:3/2}.a-right{grid-area:3/4}.a-bottom{grid-area:4/3}
+.hole{grid-area:3/3;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--washi);border:5px solid var(--dou-d);font-family:var(--mincho);font-size:14cqw;line-height:1;color:var(--usuzumi)}
+.hole.found{color:var(--roku);font-weight:600}
+:is(input,button,a):focus-visible{outline:3px solid var(--roku);outline-offset:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 24px;border:2px solid var(--roku);border-radius:8px;background:transparent;color:var(--roku);font:inherit;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--roku);color:#fff}
+.btn.wide{width:100%}
+.status{text-align:center;color:var(--usuzumi);min-height:1.8em}
+.results{list-style:none;margin:0;padding:0}
+.results li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--kei)}
+.results .ans{flex:none;width:72px;height:72px;display:flex;align-items:center;justify-content:center;border:4px solid var(--dou-d);background:#fff;font-family:var(--mincho);font-size:44px;line-height:1}
+.results ul,.notes{list-style:none;margin:0;padding:0}
+.word{font-family:var(--mincho);font-size:1.4rem;margin-right:8px}
+.yomi{color:var(--usuzumi);font-size:1rem}
+.count{text-align:center;font-weight:700;margin:0}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px;margin:0 auto 12px}
+.choices button{min-height:64px;border:2px solid var(--dou-d);border-radius:8px;background:#fff;color:var(--sumi);font-family:var(--mincho);font-size:2rem;cursor:pointer}
+.choices button.wrong{border-color:var(--bengara);color:var(--bengara);text-decoration:line-through}
+.choices button.ok{background:var(--roku);border-color:var(--roku);color:#fff}
+.choices button:disabled{cursor:default}
+.notes li{padding:12px 0;border-top:1px solid var(--kei)}
+.notes p{margin:0;font-size:1rem}
+.credit{font-size:1rem;color:var(--usuzumi);padding-top:24px}
+footer{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px 24px;padding:24px 20px;background:#fff;border-top:1px solid var(--kei);font-size:1rem;color:var(--usuzumi)}
+footer a{color:var(--sumi)}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--kei);border-radius:6px;text-decoration:none}
+.hole.pressed{animation:press .25s ease-out}
+@keyframes press{from{transform:scale(1.25)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hole.pressed{animation:none}}

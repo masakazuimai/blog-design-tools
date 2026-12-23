@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p .preview/generator/grid
-for t in animation-gallery clip-path gsap-animation-gallery; do mkdir -p ".preview/generator/$t"; cp -R "../../$t/." ".preview/generator/$t/"; done
+for t in animation-gallery clip-path gsap-animation-gallery wadokaichin-solver; do mkdir -p ".preview/generator/$t"; cp -R "../../$t/." ".preview/generator/$t/"; done
 G="${GRID_DIR:-$HOME/Projects/tool/Grid-geneator}"
 (cd "$G" && npm run build >/dev/null)
 cp -R "$G/out/." .preview/generator/grid/
