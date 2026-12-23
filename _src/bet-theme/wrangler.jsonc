@@ -6,6 +6,6 @@
   "routes": [{ "pattern": "codequest.work/api/bet/*", "zone_name": "codequest.work" }],
   "workers_dev": false,
   "observability": { "enabled": false },
-  "d1_databases": [{ "binding": "DB", "database_name": "codequest-bet-theme", "database_id": "作成後に入れる" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "codequest-bet-theme", "database_id": "14276779-1046-4e8d-9fe1-a0e95ef2b968" }],
   "ratelimits": [{ "name": "RL", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }]
 }
