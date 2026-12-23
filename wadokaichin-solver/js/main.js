@@ -16,7 +16,7 @@
   }
 
   var solve = window.createSolver(async function (file) {
-    var res = await fetch("data/" + file + "?v=20261223b");
+    var res = await fetch("data/" + file + "?v=20261223c");
     if (!res.ok) throw new Error(String(res.status));
     return res.json();
   });
@@ -33,7 +33,10 @@
     list.slice(shown, shown + 10).forEach(function (item) {
       var li = el("li"), words = el("ul");
       li.appendChild(el("span", "ans", item.char));
+      var seen = new Set();
       item.words.forEach(function (w) {
+        if (seen.has(w.word)) return;
+        seen.add(w.word);
         var row = el("li");
         row.style.cssText = "display:block;padding:0;border:0";
         row.appendChild(el("span", "word", w.word));
